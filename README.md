@@ -2,7 +2,7 @@
 
 **PhysFlow: Factorized Physics-Aware Pixel-Space Flow Matching for Extreme-Compression Single-Pixel Face Reconstruction**
 
-*Yonghao Wu and Wensheng Gan (Corresponding Author, Member, IEEE)*
+*Yonghao Wu, Jiayang Wu, Wensheng Gan (Corresponding Author, Member, IEEE), and Philip S. Yu (Life Fellow, IEEE)*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-green.svg)](https://www.python.org/)
@@ -138,7 +138,7 @@ python scripts/generate_fig7_shield.py
 
 ```bibtex
 @article{wu2026physflow,
-  author  = {Wu, Yonghao and Gan, Wensheng},
+  author  = {Wu, Yonghao and Wu, Jiayang and Gan, Wensheng and Yu, Philip S.},
   title   = {PhysFlow: Factorized Physics-Aware Pixel-Space Flow Matching for Extreme-Compression Single-Pixel Face Reconstruction},
   journal = {Submitted to IEEE Transactions on Computational Imaging},
   year    = {2026}
