@@ -93,7 +93,7 @@ def main() -> None:
     ax.spines["top"].set_visible(False)
 
     ax2 = ax.twinx()
-    ax2.plot(x, lams, color=C_TERRA, marker="D", markersize=4.8, linewidth=1.55, linestyle="-", markeredgecolor="#000000", markeredgewidth=0.15, label=r"Est. $\lambda_{\mathrm{adapt}}$ (right, log)", zorder=5)
+    ax2.plot(x, lams, color=C_TERRA, marker="D", markersize=6.2, linewidth=1.55, linestyle="-", markeredgecolor="#000000", markeredgewidth=0.15, label=r"Est. $\lambda_{\mathrm{adapt}}$ (right, log)", zorder=5)
     ax2.set_yscale("log")
     ax2.set_ylim(1.5e-4, 1.2)
     ax2.set_ylabel(r"Estimated $\lambda_{\mathrm{adapt}}$ (log scale)", color="#000000", fontweight="bold")
@@ -128,7 +128,7 @@ def main() -> None:
     t0_nme = [mb["t_warm_sweep_m64"][k]["nme106_mean"] for k in t0_keys]
 
     ax.axvspan(0.20, 0.38, color=C_PHYS, alpha=0.07, label="Operating sweet spot")
-    ln1 = ax.plot(t0_vals, t0_psnr, color=C_PHYS, marker="o", markersize=4.8, linewidth=1.65, label="PSNR (left, dB) ↑")
+    ln1 = ax.plot(t0_vals, t0_psnr, color=C_PHYS, marker="o", markersize=6.0, linewidth=1.65, label="PSNR (left, dB) ↑")
     ax.set_xlabel(r"Warm-Start Time $t_0$ ($M = 64$)", color="#000000", fontweight="bold")
     ax.set_ylabel("PSNR (dB) ↑", color="#000000", fontweight="bold")
     ax.tick_params(axis="y", colors="#000000")
@@ -138,8 +138,8 @@ def main() -> None:
     ax.spines["top"].set_visible(False)
 
     ax_r = ax.twinx()
-    ln2 = ax_r.plot(t0_vals, t0_lpips, color=C_TERRA, marker="s", markersize=4.6, linewidth=1.50, linestyle="--", label="LPIPS (right) ↓")
-    ln3 = ax_r.plot(t0_vals, [v * 6.0 for v in t0_nme], color=C_TEAL, marker="^", markersize=4.8, linewidth=1.45, linestyle=":", label=r"$6{\times}$NME106 (right) ↓")
+    ln2 = ax_r.plot(t0_vals, t0_lpips, color=C_TERRA, marker="s", markersize=5.8, linewidth=1.50, linestyle="--", label="LPIPS (right) ↓")
+    ln3 = ax_r.plot(t0_vals, [v * 6.0 for v in t0_nme], color=C_TEAL, marker="^", markersize=6.0, linewidth=1.45, linestyle=":", label=r"$6{\times}$NME106 (right) ↓")
     ax_r.set_ylabel(r"LPIPS / $6{\times}$NME106 ↓", color="#000000", fontweight="bold")
     ax_r.tick_params(axis="y", colors="#000000")
     ax_r.set_ylim(0.47, 0.72)

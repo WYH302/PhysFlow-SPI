@@ -385,13 +385,13 @@ def make_fig1_teaser(shield: dict, v6_s2: dict, v6_s3: dict, v5_s3: dict, v10: d
     speedup = lsi_sec / max(fast_sec, 1e-6)
 
     pts = [
-        ("ZS-FLOWER", flw_sec, flw_fid, PALETTE["zs_flower"], "D", 5.6, (7, 2), "left"),
-        ("PnP-Flow", pnp_sec, pnp_fid, PALETTE["pnp_flow"], "^", 5.9, (7, 0), "left"),
-        ("LSI (CVPR'25)", lsi_sec, lsi_fid, PALETTE["lsi"], "s", 5.8, (-2, -16), "right"),
-        ("PhysFlow-Fast", fast_sec, fast_fid, PALETTE["phys_base"], "*", 9.6, (10, -16), "center"),
-        ("PhysFlow (Full)", full_sec, full_fid, PALETTE["physflow"], "o", 6.4, (8, -1), "left"),
+        ("ZS-FLOWER", flw_sec, flw_fid, PALETTE["zs_flower"], "D", 7.4, (9, 2), "left"),
+        ("PnP-Flow", pnp_sec, pnp_fid, PALETTE["pnp_flow"], "^", 7.8, (9, 0), "left"),
+        ("LSI (CVPR'25)", lsi_sec, lsi_fid, PALETTE["lsi"], "s", 7.6, (-2, -18), "right"),
+        ("PhysFlow-Fast", fast_sec, fast_fid, PALETTE["phys_base"], "*", 12.2, (10, -18), "center"),
+        ("PhysFlow (Full)", full_sec, full_fid, PALETTE["physflow"], "o", 8.2, (10, -1), "left"),
     ]
-    ax_p.plot([fast_sec, full_sec], [fast_fid, full_fid], color=PALETTE["physflow"], linestyle="-", linewidth=1.60, zorder=4)
+    ax_p.plot([fast_sec, full_sec], [fast_fid, full_fid], color=PALETTE["physflow"], linestyle="-", linewidth=1.70, zorder=4)
     for name, lat, fid_v, col, mk, ms, (dx, dy), ha in pts:
         ax_p.plot(lat, fid_v, marker=mk, markersize=ms, color=col, markeredgecolor="#000000", markeredgewidth=0.15, linestyle="None", zorder=6 if "PhysFlow" in name else 4)
         ax_p.annotate(name, (lat, fid_v), textcoords="offset points", xytext=(dx, dy),
@@ -399,8 +399,8 @@ def make_fig1_teaser(shield: dict, v6_s2: dict, v6_s3: dict, v5_s3: dict, v10: d
 
     ax_p.annotate(
         "",
-        xy=(fast_sec + 0.08, fast_fid + 5.5),
-        xytext=(lsi_sec - 0.12, lsi_fid + 1.0),
+        xy=(fast_sec + 0.11, fast_fid + 7.2),
+        xytext=(lsi_sec - 0.15, lsi_fid + 1.0),
         arrowprops=dict(arrowstyle="->", color="#000000", lw=1.05, ls="--", connectionstyle="arc3,rad=0.18"),
         zorder=3,
     )
@@ -470,17 +470,17 @@ def make_fig3_rate_and_noise(p2: dict, extras: dict, v6_s2: dict, v5_s2: dict, v
     for lbl, dct, col, mk, ls, lw, ms, z in series:
         ada = [dct[str(r)]["adaface_cos_mean"] for r in rates]
         nme = [np.nan if dct[str(r)]["nme106_mean"] is None else dct[str(r)]["nme106_mean"] for r in rates]
-        h1, = axes[0].plot(x, ada, marker=mk, linestyle=ls, linewidth=lw + 0.25, markersize=ms + 0.8, color=col, label=lbl, zorder=z)
-        axes[1].plot(x, nme, marker=mk, linestyle=ls, linewidth=lw + 0.25, markersize=ms + 0.8, color=col, label=lbl, zorder=z)
+        h1, = axes[0].plot(x, ada, marker=mk, linestyle=ls, linewidth=lw + 0.25, markersize=ms + 1.8, color=col, label=lbl, zorder=z)
+        axes[1].plot(x, nme, marker=mk, linestyle=ls, linewidth=lw + 0.25, markersize=ms + 1.8, color=col, label=lbl, zorder=z)
         handles_ab.append(h1)
         labels_ab.append(lbl)
 
     ada_f = [pf_fast_dict[str(r)]["adaface_cos_mean"] for r in rates]
     nme_f = [pf_fast_dict[str(r)]["nme106_mean"] for r in rates]
-    h_fast, = axes[0].plot(x, ada_f, marker="*", linestyle="--", linewidth=1.50, markersize=8.6,
+    h_fast, = axes[0].plot(x, ada_f, marker="*", linestyle="--", linewidth=1.50, markersize=10.4,
                            color=PALETTE["phys_base"], markeredgecolor="#000000", markeredgewidth=0.15,
                            label="PhysFlow-Fast (Ours)", zorder=8)
-    axes[1].plot(x, nme_f, marker="*", linestyle="--", linewidth=1.50, markersize=8.6,
+    axes[1].plot(x, nme_f, marker="*", linestyle="--", linewidth=1.50, markersize=10.4,
                  color=PALETTE["phys_base"], markeredgecolor="#000000", markeredgewidth=0.15, zorder=8)
     axes[0].annotate(f"{ada_f[-1]:.3f}", (4, ada_f[-1]), textcoords="offset points", xytext=(-6, 6),
                      ha="right", fontsize=9.2, fontweight="bold", color="#000000")
@@ -628,11 +628,11 @@ def make_fig4_multirate_and_curves(v7_mr: dict) -> None:
     rd = v7_mr["rates"]
 
     m_styles = [
-        ("PhysFlow (Ours)", "physflow", PALETTE["physflow"], "o", "-", 1.85, 5.4, 7),
-        ("Wiener-LMMSE", "wiener_lmmse", PALETTE["wiener"], "v", (0, (3, 1, 1, 1)), 1.45, 4.6, 4),
-        ("PnP-Flow (ICLR'25)", "pnp_flow", PALETTE["pnp_flow"], "^", "-.", 1.50, 4.6, 5),
-        ("ZS-FLOWER (ICLR'26)", "zs_flower", PALETTE["zs_flower"], "D", ":", 1.45, 4.4, 3),
-        ("TV-FISTA (Gray)", "tv_fista", PALETTE["text"], "s", "--", 1.35, 4.2, 2),
+        ("PhysFlow (Ours)", "physflow", PALETTE["physflow"], "o", "-", 1.85, 6.4, 7),
+        ("Wiener-LMMSE", "wiener_lmmse", PALETTE["wiener"], "v", (0, (3, 1, 1, 1)), 1.45, 5.5, 4),
+        ("PnP-Flow (ICLR'25)", "pnp_flow", PALETTE["pnp_flow"], "^", "-.", 1.50, 5.5, 5),
+        ("ZS-FLOWER (ICLR'26)", "zs_flower", PALETTE["zs_flower"], "D", ":", 1.45, 5.3, 3),
+        ("TV-FISTA (Gray)", "tv_fista", PALETTE["text"], "s", "--", 1.35, 5.1, 2),
     ]
 
     metrics_cfg = [
@@ -862,8 +862,8 @@ def make_fig_s4_downstream_pareto(p2: dict, p3_down: dict, extras: dict, v5_s2: 
     for key, col, mk, ls, lw, lbl in style:
         accs = [p3_down["attr40"][key][f]["shallow"]["mean_acc"] * 100.0 for f in fracs]
         nmes = [p3_down["landmarks106"][key][f]["linear"]["nme106"] for f in fracs]
-        h, = axes[0].plot(xf, accs, marker=mk, linestyle=ls, color=col, linewidth=lw, markersize=5.0, label=lbl, zorder=4 if key == "physflow_factorized" else 3)
-        axes[1].plot(xf, nmes, marker=mk, linestyle=ls, color=col, linewidth=lw, markersize=5.0, label=lbl, zorder=4 if key == "physflow_factorized" else 3)
+        h, = axes[0].plot(xf, accs, marker=mk, linestyle=ls, color=col, linewidth=lw, markersize=6.2, label=lbl, zorder=4 if key == "physflow_factorized" else 3)
+        axes[1].plot(xf, nmes, marker=mk, linestyle=ls, color=col, linewidth=lw, markersize=6.2, label=lbl, zorder=4 if key == "physflow_factorized" else 3)
         handles_d.append(h); labels_d.append(lbl)
 
     x_cv = 3.65
@@ -872,8 +872,8 @@ def make_fig_s4_downstream_pareto(p2: dict, p3_down: dict, extras: dict, v5_s2: 
         s_acc = cv[key]["attr_acc_std"] * 100.0
         m_nme = cv[key]["nme106_mean"]
         s_nme = cv[key]["nme106_std"]
-        axes[0].errorbar(x_cv, m_acc, yerr=s_acc, fmt=mk, color=col, markersize=5.0, capsize=2.8, elinewidth=1.0, zorder=5)
-        axes[1].errorbar(x_cv, m_nme, yerr=s_nme, fmt=mk, color=col, markersize=5.0, capsize=2.8, elinewidth=1.0, zorder=5)
+        axes[0].errorbar(x_cv, m_acc, yerr=s_acc, fmt=mk, color=col, markersize=6.2, capsize=2.8, elinewidth=1.0, zorder=5)
+        axes[1].errorbar(x_cv, m_nme, yerr=s_nme, fmt=mk, color=col, markersize=6.2, capsize=2.8, elinewidth=1.0, zorder=5)
 
     for ax in (axes[0], axes[1]):
         ax.axvline(3.32, color="#777777", linestyle=":", linewidth=0.75)
@@ -925,12 +925,12 @@ def make_fig_s4_downstream_pareto(p2: dict, p3_down: dict, extras: dict, v5_s2: 
     ax_p2.spines["right"].set_color("#000000")
     ax_p2.spines["right"].set_linewidth(0.78)
 
-    l1 = ax_p.plot(secs, adas, "o-", color=PALETTE["phys_base"], linewidth=1.40, markersize=4.6, label="Base Flow AdaFace ↑", zorder=3)
-    l2 = ax_p2.plot(secs, lpips_l, "s--", color=PALETTE["pnp_flow"], linewidth=1.40, markersize=4.4, label="Base Flow LPIPS ↓", zorder=3)
+    l1 = ax_p.plot(secs, adas, "o-", color=PALETTE["phys_base"], linewidth=1.40, markersize=5.8, label="Base Flow AdaFace ↑", zorder=3)
+    l2 = ax_p2.plot(secs, lpips_l, "s--", color=PALETTE["pnp_flow"], linewidth=1.40, markersize=5.6, label="Base Flow LPIPS ↓", zorder=3)
 
-    l3 = ax_p.plot([fast_sec, full_sec], [fast_ada, full_ada], "*-", color=PALETTE["physflow"], linewidth=1.65, markersize=8.8,
+    l3 = ax_p.plot([fast_sec, full_sec], [fast_ada, full_ada], "*-", color=PALETTE["physflow"], linewidth=1.65, markersize=11.2,
                    markeredgecolor="#000000", markeredgewidth=0.15, label="PhysFlow AdaFace ↑", zorder=6)
-    l4 = ax_p2.plot([fast_sec, full_sec], [fast_lp, full_lp], "D--", color=PALETTE["lsi"], linewidth=1.55, markersize=5.2,
+    l4 = ax_p2.plot([fast_sec, full_sec], [fast_lp, full_lp], "D--", color=PALETTE["lsi"], linewidth=1.55, markersize=6.8,
                     markeredgecolor="#000000", markeredgewidth=0.15, label="PhysFlow LPIPS ↓", zorder=5)
 
     ax_p.axvline(p2["timings_sec_per_img_m64"]["lsi"], color=PALETTE["lsi"], linestyle=":", linewidth=1.10, zorder=2)
