@@ -351,7 +351,7 @@ def make_fig1_teaser(shield: dict, v6_s2: dict, v6_s3: dict, v5_s3: dict, v10: d
     ]
     for lbl, mk, col, off in m_bg:
         v_psn = [st256["methods"][mk]["buckets"][b]["psnr_mean"] for b in bkeys]
-        ax_c.bar(xc + off, v_psn, width=wc, color=col, edgecolor="#333333", linewidth=0.35, label=lbl, zorder=3)
+        ax_c.bar(xc + off, v_psn, width=wc * 0.90, color=col, edgecolor="none", linewidth=0, label=lbl, zorder=3)
     r_lsi_psnr = st256["methods"]["lsi"]["pearson_r_vs_top2_bg"]["psnr"]
     r_pf_psnr = st256["methods"]["physflow_v5_fast"]["pearson_r_vs_top2_bg"]["psnr"]
     ax_c.set_xticks(xc); ax_c.set_xticklabels(blbls, fontsize=7.4)
@@ -392,7 +392,7 @@ def make_fig1_teaser(shield: dict, v6_s2: dict, v6_s3: dict, v5_s3: dict, v10: d
     ]
     ax_p.plot([fast_sec, full_sec], [fast_fid, full_fid], color=PALETTE["physflow"], linestyle="-", linewidth=1.30, zorder=4)
     for name, lat, fid_v, col, mk, ms, (dx, dy), ha in pts:
-        ax_p.plot(lat, fid_v, marker=mk, markersize=ms, color=col, markeredgecolor="#000000", markeredgewidth=0.35, linestyle="None", zorder=6 if "PhysFlow" in name else 4)
+        ax_p.plot(lat, fid_v, marker=mk, markersize=ms, color=col, markeredgecolor="#000000", markeredgewidth=0.15, linestyle="None", zorder=6 if "PhysFlow" in name else 4)
         ax_p.annotate(name, (lat, fid_v), textcoords="offset points", xytext=(dx, dy),
                       ha=ha, va="center", fontsize=6.9, fontweight="bold" if "PhysFlow" in name else "normal", color="#000000")
 
@@ -477,10 +477,10 @@ def make_fig3_rate_and_noise(p2: dict, extras: dict, v6_s2: dict, v5_s2: dict, v
     ada_f = [pf_fast_dict[str(r)]["adaface_cos_mean"] for r in rates]
     nme_f = [pf_fast_dict[str(r)]["nme106_mean"] for r in rates]
     h_fast, = axes[0].plot(x, ada_f, marker="*", linestyle="--", linewidth=1.25, markersize=7.4,
-                           color=PALETTE["phys_base"], markeredgecolor="#000000", markeredgewidth=0.35,
+                           color=PALETTE["phys_base"], markeredgecolor="#000000", markeredgewidth=0.15,
                            label="PhysFlow-Fast (Ours)", zorder=8)
     axes[1].plot(x, nme_f, marker="*", linestyle="--", linewidth=1.25, markersize=7.4,
-                 color=PALETTE["phys_base"], markeredgecolor="#000000", markeredgewidth=0.35, zorder=8)
+                 color=PALETTE["phys_base"], markeredgecolor="#000000", markeredgewidth=0.15, zorder=8)
     axes[0].annotate(f"{ada_f[-1]:.3f}", (4, ada_f[-1]), textcoords="offset points", xytext=(-6, 5),
                      ha="right", fontsize=7.3, fontweight="bold", color="#000000")
     handles_ab.insert(1, h_fast)
@@ -521,11 +521,11 @@ def make_fig3_rate_and_noise(p2: dict, extras: dict, v6_s2: dict, v5_s2: dict, v
     cb_noise = v6_s2["clean_baselines_noise_m64"]
     pf_noise = v5_s2["hq45_noise_m64"]
     b1 = axes[2].bar(xn - w, [cb_noise[k]["zs_flower_clean"]["psnr_mean"] for k in n_keys],
-                     width=w, color=PALETTE["zs_flower"], edgecolor="#333333", linewidth=0.35, label="ZS-FLOWER", zorder=3)
+                     width=w * 0.90, color=PALETTE["zs_flower"], edgecolor="none", linewidth=0, label="ZS-FLOWER", zorder=3)
     b2 = axes[2].bar(xn, [p2["noise_m64"]["lsi"][k]["psnr_mean"] for k in n_keys],
-                     width=w, color=PALETTE["lsi"], edgecolor="#333333", linewidth=0.35, label="LSI (CVPR'25)", zorder=3)
+                     width=w * 0.90, color=PALETTE["lsi"], edgecolor="none", linewidth=0, label="LSI (CVPR'25)", zorder=3)
     b3 = axes[2].bar(xn + w, [pf_noise[k]["psnr_mean"] for k in n_keys],
-                     width=w, color=PALETTE["physflow"], edgecolor="#333333", linewidth=0.35, label="PhysFlow (Ours)", zorder=3)
+                     width=w * 0.90, color=PALETTE["physflow"], edgecolor="none", linewidth=0, label="PhysFlow (Ours)", zorder=3)
     axes[2].set_xticks(xn); axes[2].set_xticklabels(n_lbl, fontsize=6.6)
     axes[2].set_xlabel("Sensor Perturbation Regime ($M = 64$)", fontsize=8.3)
     axes[2].set_ylabel("Reconstruction PSNR (dB) ↑", fontsize=8.3)
@@ -816,8 +816,8 @@ def make_fig_s1_wflw_external(p3_ext: dict, v5_s2: dict) -> None:
         else:
             v_nme = [p3_ext["wflw_6subsets"][sb]["rates"][mk]["64"]["nme106_mean"] for sb in subs]
             v_psnr = [p3_ext["wflw_6subsets"][sb]["rates"][mk]["64"]["psnr_mean"] for sb in subs]
-        ax_nme.bar(xs + off, v_nme, width=w, color=col, edgecolor="#333333", linewidth=0.35, label=lbl, zorder=3)
-        ax_psnr.bar(xs + off, v_psnr, width=w, color=col, edgecolor="#333333", linewidth=0.35, label=lbl, zorder=3)
+        ax_nme.bar(xs + off, v_nme, width=w * 0.90, color=col, edgecolor="none", linewidth=0, label=lbl, zorder=3)
+        ax_psnr.bar(xs + off, v_psnr, width=w * 0.90, color=col, edgecolor="none", linewidth=0, label=lbl, zorder=3)
 
     ax_nme.set_xticks(xs); ax_nme.set_xticklabels(sub_short, fontsize=8.4)
     ax_nme.set_ylabel("106-Point Landmark NME ↓", fontsize=8.5)
@@ -927,9 +927,9 @@ def make_fig_s4_downstream_pareto(p2: dict, p3_down: dict, extras: dict, v5_s2: 
     l2 = ax_p2.plot(secs, lpips_l, "s--", color=PALETTE["pnp_flow"], linewidth=1.15, markersize=3.6, label="Base Flow LPIPS ↓", zorder=3)
 
     l3 = ax_p.plot([fast_sec, full_sec], [fast_ada, full_ada], "*-", color=PALETTE["physflow"], linewidth=1.40, markersize=7.8,
-                   markeredgecolor="#000000", markeredgewidth=0.35, label="PhysFlow AdaFace ↑", zorder=6)
+                   markeredgecolor="#000000", markeredgewidth=0.15, label="PhysFlow AdaFace ↑", zorder=6)
     l4 = ax_p2.plot([fast_sec, full_sec], [fast_lp, full_lp], "D--", color=PALETTE["lsi"], linewidth=1.30, markersize=4.4,
-                    markeredgecolor="#000000", markeredgewidth=0.35, label="PhysFlow LPIPS ↓", zorder=5)
+                    markeredgecolor="#000000", markeredgewidth=0.15, label="PhysFlow LPIPS ↓", zorder=5)
 
     ax_p.axvline(p2["timings_sec_per_img_m64"]["lsi"], color=PALETTE["lsi"], linestyle=":", linewidth=0.95, zorder=2)
     ax_p.text(p2["timings_sec_per_img_m64"]["lsi"] - 0.06, 0.072, "LSI\n(2.57s)", ha="right", va="top",
@@ -1159,7 +1159,7 @@ def make_fig5_real_dmd_and_unaligned(v10: dict, pick_u: list[int] | None = None)
             k2_json["unipolar_binary_dmd"]["mean"][mkey]["psnr"],
         ]
         offs = x_r + (mi - 2.0) * w_bar
-        ax_a2.bar(offs, vals, width=w_bar, color=col, edgecolor="#333333", linewidth=0.35, label=mlbl, zorder=3)
+        ax_a2.bar(offs, vals, width=w_bar * 0.90, color=col, edgecolor="none", linewidth=0, label=mlbl, zorder=3)
         if mkey == "physflow_zs":
             for xi, vv in zip(offs, vals):
                 ax_a2.text(xi, vv + 0.25, f"{vv:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#000000")
@@ -1193,8 +1193,8 @@ def make_fig5_real_dmd_and_unaligned(v10: dict, pick_u: list[int] | None = None)
     buf_vals = [float(u_res[mk]["256"]["scene_buffalo_cos"]) for _, mk in u_methods]
     ada_vals = [float(u_res[mk]["256"]["canon_adaface_cos"]) for _, mk in u_methods]
     w2 = 0.34
-    ax_b2.bar(xu - w2 * 0.54, buf_vals, width=w2, color=PALETTE["physflow"], edgecolor="#333333", linewidth=0.35, label="Buffalo_L (auto-det) ↑", zorder=3)
-    ax_b2.bar(xu + w2 * 0.54, ada_vals, width=w2, color=PALETTE["phys_base"], edgecolor="#333333", linewidth=0.35, label="AdaFace (GT-crop) ↑", zorder=3)
+    ax_b2.bar(xu - w2 * 0.54, buf_vals, width=w2, color=PALETTE["physflow"], edgecolor="none", linewidth=0, label="Buffalo_L (auto-det) ↑", zorder=3)
+    ax_b2.bar(xu + w2 * 0.54, ada_vals, width=w2, color=PALETTE["phys_base"], edgecolor="none", linewidth=0, label="AdaFace (GT-crop) ↑", zorder=3)
     y_max_u = max(max(buf_vals), max(ada_vals), 0.14) * 1.28
     for xi, bv, av in zip(xu, buf_vals, ada_vals):
         ax_b2.text(xi - w2 * 0.58, max(bv, 0.0) + 0.004, f"{bv:.3f}", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color="#000000")

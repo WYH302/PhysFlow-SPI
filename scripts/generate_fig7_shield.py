@@ -79,10 +79,10 @@ def main() -> None:
     p_blind = [v3_s1["part1c_hq45_noise_and_cb45"]["hq45_noise"]["tail_8.0_t0.35"][m]["psnr_mean"] for m in modes]
     lams = [v3_s1["part1c_hq45_noise_and_cb45"]["hq45_noise"]["tail_8.0_t0.35"][m]["lam_mean"] for m in modes]
 
-    ax.bar(x - 1.5 * w, p_fix_s, width=w, color=C_LGRAY, edgecolor="#333333", linewidth=0.32, label=r"Fixed $\lambda=4{\times}10^{-4}$", zorder=3)
-    ax.bar(x - 0.5 * w, p_gcv, width=w, color=C_MIDG, edgecolor="#333333", linewidth=0.32, label="Pure Spectral GCV", zorder=3)
-    ax.bar(x + 0.5 * w, p_fix_l, width=w, color=C_TEAL, edgecolor="#333333", linewidth=0.32, label=r"Fixed $\lambda=0.05$", zorder=3)
-    ax.bar(x + 1.5 * w, p_blind, width=w, color=C_PHYS, edgecolor="#333333", linewidth=0.32, label="Calib. " + r"$\lambda_{\mathrm{adapt}}$ (Ours)", zorder=3)
+    ax.bar(x - 1.5 * w, p_fix_s, width=w * 0.90, color=C_LGRAY, edgecolor="none", linewidth=0, label=r"Fixed $\lambda=4{\times}10^{-4}$", zorder=3)
+    ax.bar(x - 0.5 * w, p_gcv, width=w * 0.90, color=C_MIDG, edgecolor="none", linewidth=0, label="Pure Spectral GCV", zorder=3)
+    ax.bar(x + 0.5 * w, p_fix_l, width=w * 0.90, color=C_TEAL, edgecolor="none", linewidth=0, label=r"Fixed $\lambda=0.05$", zorder=3)
+    ax.bar(x + 1.5 * w, p_blind, width=w * 0.90, color=C_PHYS, edgecolor="none", linewidth=0, label="Calib. " + r"$\lambda_{\mathrm{adapt}}$ (Ours)", zorder=3)
 
     ax.set_xticks(x)
     ax.set_xticklabels(xlabels)
@@ -92,7 +92,7 @@ def main() -> None:
     ax.spines["top"].set_visible(False)
 
     ax2 = ax.twinx()
-    ax2.plot(x, lams, color=C_TERRA, marker="D", markersize=3.8, linewidth=1.25, linestyle="-", markeredgecolor="#000000", markeredgewidth=0.3, label=r"Est. $\lambda_{\mathrm{adapt}}$ (right, log)", zorder=5)
+    ax2.plot(x, lams, color=C_TERRA, marker="D", markersize=3.8, linewidth=1.25, linestyle="-", markeredgecolor="#000000", markeredgewidth=0.15, label=r"Est. $\lambda_{\mathrm{adapt}}$ (right, log)", zorder=5)
     ax2.set_yscale("log")
     ax2.set_ylim(1.5e-4, 1.2)
     ax2.set_ylabel(r"Estimated $\lambda_{\mathrm{adapt}}$ (log scale)", color="#000000")
@@ -167,11 +167,11 @@ def main() -> None:
     wn_p = [me["rates"]["256"]["wiener_lmmse"]["psnr_mean"], v6_s2["hadamard_multirate_hq45"]["256"]["wiener_hadamard"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["wiener_lmmse"]["256"]["psnr_mean"]]
     pf_p = [v6_s3["full479"]["256"]["physflow_v6_fast"]["psnr_mean"], v6_s2["hadamard_multirate_hq45"]["256"]["physflow_hadamard"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["physflow_zero_gen_retrain"]["256"]["psnr_mean"]]
 
-    ax.bar(xm - 2 * wm, tv_p, width=wm, color=C_LGRAY, edgecolor="#333333", linewidth=0.32, label="TV-FISTA", zorder=3)
-    ax.bar(xm - 1 * wm, zs_p, width=wm, color=C_TEAL, edgecolor="#333333", linewidth=0.32, label="ZS-FLOWER", zorder=3)
-    ax.bar(xm + 0 * wm, pn_p, width=wm, color=C_OCHRE, edgecolor="#333333", linewidth=0.32, label="PnP-Flow", zorder=3)
-    ax.bar(xm + 1 * wm, wn_p, width=wm, color=C_STEEL, edgecolor="#333333", linewidth=0.32, label="Wiener", zorder=3)
-    b_pf = ax.bar(xm + 2 * wm, pf_p, width=wm, color=C_PHYS, edgecolor="#333333", linewidth=0.32, label="PhysFlow (Ours)", zorder=3)
+    ax.bar(xm - 2 * wm, tv_p, width=wm * 0.90, color=C_LGRAY, edgecolor="none", linewidth=0, label="TV-FISTA", zorder=3)
+    ax.bar(xm - 1 * wm, zs_p, width=wm * 0.90, color=C_TEAL, edgecolor="none", linewidth=0, label="ZS-FLOWER", zorder=3)
+    ax.bar(xm + 0 * wm, pn_p, width=wm * 0.90, color=C_OCHRE, edgecolor="none", linewidth=0, label="PnP-Flow", zorder=3)
+    ax.bar(xm + 1 * wm, wn_p, width=wm * 0.90, color=C_STEEL, edgecolor="none", linewidth=0, label="Wiener", zorder=3)
+    b_pf = ax.bar(xm + 2 * wm, pf_p, width=wm * 0.90, color=C_PHYS, edgecolor="none", linewidth=0, label="PhysFlow (Ours)", zorder=3)
 
     for rect, val in zip(b_pf, pf_p):
         ax.text(rect.get_x() + rect.get_width() / 2.0, val + 0.25, f"{val:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color="#000000")
