@@ -2,7 +2,7 @@
 
 **PhysFlow: Factorized Physics-Aware Pixel-Space Flow Matching for Extreme-Compression Single-Pixel Face Reconstruction**
 
-*Yonghao Wu, Jiayang Wu, Wensheng Gan (Corresponding Author, Member, IEEE), and Philip S. Yu (Life Fellow, IEEE)*
+*Yonghao Wu and Jiayang Wu*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-green.svg)](https://www.python.org/)
@@ -138,7 +138,7 @@ python scripts/generate_fig7_shield.py
 
 ```bibtex
 @article{wu2026physflow,
-  author  = {Wu, Yonghao and Wu, Jiayang and Gan, Wensheng and Yu, Philip S.},
+  author  = {Wu, Yonghao and Wu, Jiayang},
   title   = {PhysFlow: Factorized Physics-Aware Pixel-Space Flow Matching for Extreme-Compression Single-Pixel Face Reconstruction},
   journal = {Submitted to IEEE Transactions on Computational Imaging},
   year    = {2026}
@@ -172,6 +172,6 @@ This work was supported in part by the National Natural Science Foundation of Ch
 
 ### 诚恳致谢与交流欢迎
 
-本仓库旨在分享我们在极端压缩单像素成像上的一些探索与完整可复现代码。**非常欢迎各位老师与同行通过 Issue、PR 或邮件（第一作者 `yonghaowu369@gmail.com` / 通讯作者 `wsgan001@gmail.com`）批评指正与交流探讨！**
+本仓库旨在分享我们在极端压缩单像素成像上的一些探索与完整可复现代码。**非常欢迎各位老师与同行通过 Issue、PR 或邮件（`yonghaowu369@gmail.com` / `csjywu1@gmail.com`）批评指正与交流探讨！**
 
 本项目基于 [MIT License](LICENSE) 开源。
