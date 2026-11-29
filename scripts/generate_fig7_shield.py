@@ -15,8 +15,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_FIG = ROOT / "outputs" / "figures" / "fig7_shield_ablations.pdf"
-PREVIEW_PNG = ROOT / "outputs" / "figures" / "fig7_shield_ablations.png"
+OUT_FIG = ROOT.parent / "paper" / "figures" / "fig7_shield_ablations.pdf"
+PREVIEW_PNG = ROOT / "outputs" / "fig7_preview.png"
 
 
 def main() -> None:
@@ -38,25 +38,30 @@ def main() -> None:
         "xtick.color": "#000000",
         "ytick.color": "#000000",
         "font.size": 8.2,
-        "axes.titlesize": 8.8,
+        "axes.titlesize": 8.6,
         "axes.labelsize": 8.2,
-        "xtick.labelsize": 7.5,
-        "ytick.labelsize": 7.5,
-        "legend.fontsize": 7.1,
-        "axes.linewidth": 0.8,
+        "xtick.labelsize": 7.4,
+        "ytick.labelsize": 7.4,
+        "legend.fontsize": 7.0,
+        "axes.linewidth": 0.65,
+        "xtick.major.width": 0.60,
+        "ytick.major.width": 0.60,
+        "xtick.major.size": 3.0,
+        "ytick.major.size": 3.0,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
     })
 
-    # Exact unified Okabe-Ito / Academic palette matching all figures
-    C_PHYS = "#1B4F72"   # Deep Navy (PhysFlow Ours)
-    C_RED = "#B03A2E"    # Muted Crimson (Fixed small / LSI)
-    C_GREEN = "#148F77"  # Muted Teal (Fixed large / ZS-FLOWER)
-    C_ORG = "#D35400"    # Burnt Amber (lambda_adapt / PnP-Flow)
-    C_PURP = "#6C3483"   # Muted Plum (Wiener-LMMSE / GCV)
-    C_GRAY = "#7F8C8D"   # Slate Gray (TV-FISTA)
+    # Unified restrained low-saturation academic palette (matches all other figures; zero garish purple/bright orange)
+    C_PHYS = "#1B4F72"    # Deep Academic Navy (PhysFlow Ours)
+    C_STEEL = "#5D8AA8"   # Muted Steel Blue (Wiener / Secondary)
+    C_TERRA = "#B5534C"   # Muted Terracotta (LPIPS / lambda_adapt / Fixed small)
+    C_TEAL = "#4E878C"    # Muted Slate Teal (Fixed large / ZS-FLOWER / NME)
+    C_OCHRE = "#C48A3A"   # Muted Warm Ochre (PnP-Flow)
+    C_MIDG = "#8D99A6"    # Mid Cool Gray (Pure Spectral GCV)
+    C_LGRAY = "#BCC4CC"   # Light Cool Gray (TV-FISTA / Fixed small)
 
-    fig, axes = plt.subplots(1, 3, figsize=(11.6, 3.30), gridspec_kw={"width_ratios": [1.22, 1.0, 1.15], "wspace": 0.44})
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.25), gridspec_kw={"width_ratios": [1.22, 1.0, 1.15], "wspace": 0.42})
 
     # ------------------------------------------------------------------
     # (a) Blind Spectral Estimator Ablation (incl. Pure GCV & Calibrated alpha=8.0) + lambda_adapt Telemetry
@@ -73,41 +78,42 @@ def main() -> None:
     p_blind = [v3_s1["part1c_hq45_noise_and_cb45"]["hq45_noise"]["tail_8.0_t0.35"][m]["psnr_mean"] for m in modes]
     lams = [v3_s1["part1c_hq45_noise_and_cb45"]["hq45_noise"]["tail_8.0_t0.35"][m]["lam_mean"] for m in modes]
 
-    ax.bar(x - 1.5 * w, p_fix_s, width=w, color=C_RED, edgecolor="white", linewidth=0.35, label=r"Fixed $\lambda=4{\times}10^{-4}$")
-    ax.bar(x - 0.5 * w, p_gcv, width=w, color=C_PURP, edgecolor="white", linewidth=0.35, label="Pure Spectral GCV")
-    ax.bar(x + 0.5 * w, p_fix_l, width=w, color=C_GREEN, edgecolor="white", linewidth=0.35, label=r"Fixed $\lambda=0.05$")
-    ax.bar(x + 1.5 * w, p_blind, width=w, color=C_PHYS, edgecolor="white", linewidth=0.35, label="Calib. " + r"$\hat{\lambda}_{\mathrm{adapt}}$ (Ours)")
+    ax.bar(x - 1.5 * w, p_fix_s, width=w, color=C_LGRAY, edgecolor="#333333", linewidth=0.32, label=r"Fixed $\lambda=4{\times}10^{-4}$", zorder=3)
+    ax.bar(x - 0.5 * w, p_gcv, width=w, color=C_MIDG, edgecolor="#333333", linewidth=0.32, label="Pure Spectral GCV", zorder=3)
+    ax.bar(x + 0.5 * w, p_fix_l, width=w, color=C_TEAL, edgecolor="#333333", linewidth=0.32, label=r"Fixed $\lambda=0.05$", zorder=3)
+    ax.bar(x + 1.5 * w, p_blind, width=w, color=C_PHYS, edgecolor="#333333", linewidth=0.32, label="Calib. " + r"$\hat{\lambda}_{\mathrm{adapt}}$ (Ours)", zorder=3)
 
     ax.set_xticks(x)
     ax.set_xticklabels(xlabels)
     ax.set_ylabel("Reconstruction PSNR (dB) ↑", color="#000000")
     ax.set_ylim(4.5, 20.8)
-    ax.grid(axis="y", linestyle="--", alpha=0.35, linewidth=0.5)
+    ax.grid(axis="y", color="#D2D6DC", linestyle="--", alpha=0.60, linewidth=0.45, zorder=0)
     ax.spines["top"].set_visible(False)
 
     ax2 = ax.twinx()
-    ax2.plot(x, lams, color=C_ORG, marker="D", markersize=4.4, linewidth=1.55, linestyle="-", label=r"Est. $\hat{\lambda}_{\mathrm{adapt}}$ (right, log)")
+    ax2.plot(x, lams, color=C_TERRA, marker="D", markersize=3.8, linewidth=1.25, linestyle="-", markeredgecolor="#000000", markeredgewidth=0.3, label=r"Est. $\hat{\lambda}_{\mathrm{adapt}}$ (right, log)", zorder=5)
     ax2.set_yscale("log")
     ax2.set_ylim(1.5e-4, 1.2)
     ax2.set_ylabel(r"Estimated $\hat{\lambda}_{\mathrm{adapt}}$ (log scale)", color="#000000")
     ax2.tick_params(axis="y", colors="#000000")
     ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_linewidth(0.65)
 
     # Annotate 595x automatic jump on Gain+Bias
     ax2.annotate(
         r"$595{\times}$",
         xy=(3, lams[3]),
         xytext=(2.10, 0.52),
-        fontsize=7.2,
+        fontsize=7.1,
         fontweight="bold",
         color="#000000",
-        arrowprops=dict(arrowstyle="->", color="#000000", lw=0.8),
+        arrowprops=dict(arrowstyle="->", color="#000000", lw=0.70),
     )
 
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="upper center", bbox_to_anchor=(0.48, 1.30), ncol=2, frameon=False, fontsize=6.6, columnspacing=0.65, handlelength=1.2)
-    ax.text(0.5, -0.32, "(a) Blind Spectral Estimator Ablation (M = 64)", transform=ax.transAxes, ha="center", va="top", fontweight="bold", fontsize=8.4, color="#000000")
+    ax.legend(h1 + h2, l1 + l2, loc="upper center", bbox_to_anchor=(0.48, 1.31), ncol=2, frameon=False, fontsize=6.6, columnspacing=0.65, handlelength=1.25)
+    ax.text(0.5, -0.34, "(a) Blind Spectral Estimator Ablation (M = 64)", transform=ax.transAxes, ha="center", va="top", fontweight="bold", fontsize=8.4, color="#000000")
 
     # ------------------------------------------------------------------
     # (b) Warm-Start t0 Sensitivity (PSNR / NME / LPIPS Sweet Spot)
@@ -119,31 +125,32 @@ def main() -> None:
     t0_lpips = [mb["t_warm_sweep_m64"][k]["lpips_mean"] for k in t0_keys]
     t0_nme = [mb["t_warm_sweep_m64"][k]["nme106_mean"] for k in t0_keys]
 
-    ax.axvspan(0.20, 0.38, color=C_PHYS, alpha=0.09, label="Operating sweet spot")
-    ln1 = ax.plot(t0_vals, t0_psnr, color=C_PHYS, marker="o", markersize=4.8, linewidth=1.7, label="PSNR (left, dB) ↑")
+    ax.axvspan(0.20, 0.38, color=C_PHYS, alpha=0.07, label="Operating sweet spot")
+    ln1 = ax.plot(t0_vals, t0_psnr, color=C_PHYS, marker="o", markersize=4.0, linewidth=1.35, label="PSNR (left, dB) ↑")
     ax.set_xlabel(r"Warm-Start Time $t_0$ ($M = 64$)", color="#000000")
     ax.set_ylabel("PSNR (dB) ↑", color="#000000")
     ax.tick_params(axis="y", colors="#000000")
     ax.set_xticks(t0_vals)
     ax.set_ylim(15.9, 17.65)
-    ax.grid(True, linestyle="--", alpha=0.35, linewidth=0.5)
+    ax.grid(True, color="#D2D6DC", linestyle="--", alpha=0.60, linewidth=0.45)
     ax.spines["top"].set_visible(False)
 
     ax_r = ax.twinx()
-    ln2 = ax_r.plot(t0_vals, t0_lpips, color=C_ORG, marker="s", markersize=4.4, linewidth=1.55, linestyle="--", label="LPIPS (right) ↓")
-    ln3 = ax_r.plot(t0_vals, [v * 6.0 for v in t0_nme], color=C_GREEN, marker="^", markersize=4.6, linewidth=1.45, linestyle=":", label=r"$6{\times}$NME106 (right) ↓")
+    ln2 = ax_r.plot(t0_vals, t0_lpips, color=C_TERRA, marker="s", markersize=3.8, linewidth=1.25, linestyle="--", label="LPIPS (right) ↓")
+    ln3 = ax_r.plot(t0_vals, [v * 6.0 for v in t0_nme], color=C_TEAL, marker="^", markersize=4.0, linewidth=1.20, linestyle=":", label=r"$6{\times}$NME106 (right) ↓")
     ax_r.set_ylabel(r"LPIPS / $6{\times}$NME106 ↓", color="#000000")
     ax_r.tick_params(axis="y", colors="#000000")
     ax_r.set_ylim(0.47, 0.72)
     ax_r.spines["top"].set_visible(False)
+    ax_r.spines["right"].set_linewidth(0.65)
 
-    ax.axvline(0.25, color=C_PHYS, linestyle="-.", linewidth=0.9, alpha=0.75)
-    ax.text(0.265, 16.03, r"$t_0(64)=0.25$", fontsize=6.9, color="#000000", fontweight="bold")
+    ax.axvline(0.25, color=C_PHYS, linestyle="-.", linewidth=0.75, alpha=0.75)
+    ax.text(0.265, 16.03, r"$t_0(64)=0.25$", fontsize=6.8, color="#000000", fontweight="bold")
 
     hl1, lb1 = ax.get_legend_handles_labels()
     hl2, lb2 = ax_r.get_legend_handles_labels()
-    ax.legend(hl1 + hl2, lb1 + lb2, loc="upper center", bbox_to_anchor=(0.50, 1.24), ncol=2, frameon=False, columnspacing=0.6, handlelength=1.3)
-    ax.text(0.5, -0.32, "(b) Warm-Start Sensitivity Trade-off (M = 64)", transform=ax.transAxes, ha="center", va="top", fontweight="bold", fontsize=8.4, color="#000000")
+    ax.legend(hl1 + hl2, lb1 + lb2, loc="upper center", bbox_to_anchor=(0.50, 1.25), ncol=2, frameon=False, columnspacing=0.6, handlelength=1.35)
+    ax.text(0.5, -0.34, "(b) Warm-Start Sensitivity Trade-off (M = 64)", transform=ax.transAxes, ha="center", va="top", fontweight="bold", fontsize=8.4, color="#000000")
 
     # ------------------------------------------------------------------
     # (c) Hardware-Agnostic Optical DMD Masks (M = 256, Zero Gen. Retrain)
@@ -151,7 +158,7 @@ def main() -> None:
     ax = axes[2]
     mask_labels = ["LSI Binary\n(Learned)", "2D Hadamard\n{0,1} DMD", "Bernoulli\n{0,1} DMD"]
     xm = np.arange(len(mask_labels))
-    wm = 0.165
+    wm = 0.162
 
     tv_p = [me["rates"]["256"]["tv_fista"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["tv_fista"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["tv_fista"]["256"]["psnr_mean"]]
     zs_p = [me["rates"]["256"]["zs_flower"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["zs_flower"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["zs_flower"]["256"]["psnr_mean"]]
@@ -159,11 +166,11 @@ def main() -> None:
     wn_p = [me["rates"]["256"]["wiener_lmmse"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["wiener_lmmse"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["wiener_lmmse"]["256"]["psnr_mean"]]
     pf_p = [v3_s6["full479"]["256"]["physflow_v3_16step"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["physflow_zero_gen_retrain"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["physflow_zero_gen_retrain"]["256"]["psnr_mean"]]
 
-    ax.bar(xm - 2 * wm, tv_p, width=wm, color=C_GRAY, edgecolor="white", linewidth=0.35, label="TV-FISTA")
-    ax.bar(xm - 1 * wm, zs_p, width=wm, color=C_GREEN, edgecolor="white", linewidth=0.35, label="ZS-FLOWER")
-    ax.bar(xm + 0 * wm, pn_p, width=wm, color=C_ORG, edgecolor="white", linewidth=0.35, label="PnP-Flow")
-    ax.bar(xm + 1 * wm, wn_p, width=wm, color=C_PURP, edgecolor="white", linewidth=0.35, label="Wiener")
-    b_pf = ax.bar(xm + 2 * wm, pf_p, width=wm, color=C_PHYS, edgecolor="white", linewidth=0.35, label="PhysFlow (Ours)")
+    ax.bar(xm - 2 * wm, tv_p, width=wm, color=C_LGRAY, edgecolor="#333333", linewidth=0.32, label="TV-FISTA", zorder=3)
+    ax.bar(xm - 1 * wm, zs_p, width=wm, color=C_TEAL, edgecolor="#333333", linewidth=0.32, label="ZS-FLOWER", zorder=3)
+    ax.bar(xm + 0 * wm, pn_p, width=wm, color=C_OCHRE, edgecolor="#333333", linewidth=0.32, label="PnP-Flow", zorder=3)
+    ax.bar(xm + 1 * wm, wn_p, width=wm, color=C_STEEL, edgecolor="#333333", linewidth=0.32, label="Wiener", zorder=3)
+    b_pf = ax.bar(xm + 2 * wm, pf_p, width=wm, color=C_PHYS, edgecolor="#333333", linewidth=0.32, label="PhysFlow (Ours)", zorder=3)
 
     for rect, val in zip(b_pf, pf_p):
         ax.text(rect.get_x() + rect.get_width() / 2.0, val + 0.25, f"{val:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color="#000000")
@@ -172,11 +179,11 @@ def main() -> None:
     ax.set_xticklabels(mask_labels)
     ax.set_ylabel("Reconstruction PSNR (dB) ↑", color="#000000")
     ax.set_ylim(8.0, 22.0)
-    ax.grid(axis="y", linestyle="--", alpha=0.35, linewidth=0.5)
+    ax.grid(axis="y", color="#D2D6DC", linestyle="--", alpha=0.60, linewidth=0.45, zorder=0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.48, 1.24), ncol=3, frameon=False, columnspacing=0.65, handlelength=1.15)
-    ax.text(0.5, -0.32, "(c) Hardware-Agnostic DMD Masks (M = 256)", transform=ax.transAxes, ha="center", va="top", fontweight="bold", fontsize=8.4, color="#000000")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.48, 1.25), ncol=3, frameon=False, columnspacing=0.65, handlelength=1.15)
+    ax.text(0.5, -0.34, "(c) Hardware-Agnostic DMD Masks (M = 256)", transform=ax.transAxes, ha="center", va="top", fontweight="bold", fontsize=8.4, color="#000000")
 
     fig.subplots_adjust(top=0.80, bottom=0.22, left=0.055, right=0.985)
     OUT_FIG.parent.mkdir(parents=True, exist_ok=True)
