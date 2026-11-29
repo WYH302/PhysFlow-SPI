@@ -153,23 +153,24 @@ def setup_rc() -> None:
         "axes.edgecolor": "#000000",
         "xtick.color": "#000000",
         "ytick.color": "#000000",
-        "font.size": 8.4,
-        "axes.labelsize": 8.4,
-        "axes.titlesize": 8.9,
-        "xtick.labelsize": 7.6,
-        "ytick.labelsize": 7.6,
-        "legend.fontsize": 7.4,
+        "font.size": 10.0,
+        "axes.labelsize": 10.2,
+        "axes.labelweight": "bold",
+        "axes.titlesize": 10.6,
+        "xtick.labelsize": 9.2,
+        "ytick.labelsize": 9.2,
+        "legend.fontsize": 9.0,
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "axes.linewidth": 0.65,
-        "xtick.major.width": 0.60,
-        "ytick.major.width": 0.60,
-        "xtick.major.size": 3.0,
-        "ytick.major.size": 3.0,
+        "axes.linewidth": 0.78,
+        "xtick.major.width": 0.72,
+        "ytick.major.width": 0.72,
+        "xtick.major.size": 3.4,
+        "ytick.major.size": 3.4,
         "grid.color": "#D2D6DC",
         "grid.linestyle": "--",
-        "grid.linewidth": 0.45,
-        "grid.alpha": 0.60,
+        "grid.linewidth": 0.50,
+        "grid.alpha": 0.62,
         "savefig.dpi": 300,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
@@ -221,7 +222,7 @@ def make_fig1_teaser(shield: dict, v6_s2: dict, v6_s3: dict, v5_s3: dict, v10: d
     # -------------------------------------------------------------------------
     # Panel (b) mosaic: 3 rows (Input | LSI | Pure VAE-Free PhysFlow) x 3 non-black BG cols
     # -------------------------------------------------------------------------
-    sbg, pbg, lbl_strip = 240, 10, 36
+    sbg, pbg, lbl_strip = 240, 10, 44
     use_bg_idx = [1, 2, 3]
     W_b = 3 * sbg + 2 * pbg
     H_b = sbg + pbg + sbg + lbl_strip + sbg + lbl_strip
@@ -245,29 +246,29 @@ def make_fig1_teaser(shield: dict, v6_s2: dict, v6_s3: dict, v5_s3: dict, v10: d
 
     h_top = W_USABLE * (h_mos_px / w_mos_px)
     y_bot_cap = 0.04
-    y_bot_b = 0.34
-    y_bot_axes = 0.60
-    y_bot_top = 2.74
+    y_bot_b = 0.36
+    y_bot_axes = 0.72
+    y_bot_top = 2.92
     h_bot_b = y_bot_top - y_bot_b
     h_bot_axes = y_bot_top - y_bot_axes
 
-    w_b_lbl = 0.56
+    w_b_lbl = 0.72
     w_b_img = h_bot_b * (W_b / H_b)
     x_b_img = PAD_X + w_b_lbl
     x_b_end = x_b_img + w_b_img
 
-    y_lbl_pad_c = 0.50
-    y_lbl_pad_d = 0.52
-    gutter = 0.24
+    y_lbl_pad_c = 0.60
+    y_lbl_pad_d = 0.64
+    gutter = 0.22
     rem_w = (PAD_X + W_USABLE) - x_b_end - 2 * gutter - y_lbl_pad_c - y_lbl_pad_d
     w_c = rem_w * 0.495
     w_d = rem_w - w_c
     x_c = x_b_end + gutter + y_lbl_pad_c
     x_d = x_c + w_c + gutter + y_lbl_pad_d
 
-    y_top_cap = y_bot_top + 0.48
-    y_top_img = y_top_cap + 0.22
-    FH = y_top_img + h_top + 0.40
+    y_top_cap = y_bot_top + 0.54
+    y_top_img = y_top_cap + 0.26
+    FH = y_top_img + h_top + 0.48
 
     def box(x, y, w, h):
         return [x / FW, y / FH, w / FW, h / FH]
@@ -297,12 +298,12 @@ def make_fig1_teaser(shield: dict, v6_s2: dict, v6_s3: dict, v5_s3: dict, v10: d
     ]
     for ci, ch in enumerate(col_headers):
         cx = ci * (s + pad) + s * 0.5
-        ax_top.text(cx, -18, ch, ha="center", va="bottom", fontsize=7.9, fontweight="bold", color="#000000", linespacing=1.06)
+        ax_top.text(cx, -18, ch, ha="center", va="bottom", fontsize=9.4, fontweight="bold", color="#000000", linespacing=1.05)
 
     fig.text(
         0.5, y_top_cap / FH,
         "(a) Standard-Rate Single-Pixel Face Recovery at SR = 6.25% (M = 4,096, Zero Retraining) vs. Eight SOTA Baselines with Eye Zoom",
-        ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#000000",
+        ha="center", va="bottom", fontsize=10.2, fontweight="bold", color="#000000",
     )
 
     # -------------------------------------------------------------------------
@@ -322,14 +323,14 @@ def make_fig1_teaser(shield: dict, v6_s2: dict, v6_s3: dict, v5_s3: dict, v10: d
     for ci, (ch, dk) in enumerate(zip(bg_hdrs, disc_keys)):
         cx = ci * (sbg + pbg) + sbg * 0.5
         pf_m = disc_pf_pb3 if dk == "scaled_light_225" else disc_pf[dk]
-        ax_b.text(cx, -14, ch, ha="center", va="bottom", fontsize=6.7, fontweight="bold", color="#000000", linespacing=1.05)
-        ax_b.text(cx, row_y_bg[1] + sbg + 18, f"{disc_lsi[dk]['psnr_mean']:.1f} dB",
-                  ha="center", va="center", fontsize=6.3, fontweight="bold", color="#000000")
-        ax_b.text(cx, row_y_bg[2] + sbg + 18, f"{pf_m['psnr_mean']:.1f} dB",
-                  ha="center", va="center", fontsize=6.3, fontweight="bold", color="#000000")
-    ax_b.text(-16, row_y_bg[0] + sbg * 0.5, "Input", ha="right", va="center", fontsize=7.0, fontweight="bold", color="#000000")
-    ax_b.text(-16, row_y_bg[1] + sbg * 0.5, "LSI\n(CVPR'25)", ha="right", va="center", fontsize=6.7, fontweight="bold", color="#000000", linespacing=1.05)
-    ax_b.text(-16, row_y_bg[2] + sbg * 0.5, "PhysFlow\n(Ours)", ha="right", va="center", fontsize=6.7, fontweight="bold", color="#000000", linespacing=1.05)
+        ax_b.text(cx, -14, ch, ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#000000", linespacing=1.04)
+        ax_b.text(cx, row_y_bg[1] + sbg + 22, f"{disc_lsi[dk]['psnr_mean']:.1f} dB",
+                  ha="center", va="center", fontsize=7.8, fontweight="bold", color="#000000")
+        ax_b.text(cx, row_y_bg[2] + sbg + 22, f"{pf_m['psnr_mean']:.1f} dB",
+                  ha="center", va="center", fontsize=7.8, fontweight="bold", color="#000000")
+    ax_b.text(-16, row_y_bg[0] + sbg * 0.5, "Input", ha="right", va="center", fontsize=8.6, fontweight="bold", color="#000000")
+    ax_b.text(-16, row_y_bg[1] + sbg * 0.5, "LSI\n(CVPR'25)", ha="right", va="center", fontsize=8.3, fontweight="bold", color="#000000", linespacing=1.04)
+    ax_b.text(-16, row_y_bg[2] + sbg * 0.5, "PhysFlow\n(Ours)", ha="right", va="center", fontsize=8.3, fontweight="bold", color="#000000", linespacing=1.04)
 
     # -------------------------------------------------------------------------
     # Bottom-Middle Panel (c): N = 479 Background Invariance (M = 256, Pure V5)
@@ -354,14 +355,14 @@ def make_fig1_teaser(shield: dict, v6_s2: dict, v6_s3: dict, v5_s3: dict, v10: d
         ax_c.bar(xc + off, v_psn, width=wc * 0.90, color=col, edgecolor="none", linewidth=0, label=lbl, zorder=3)
     r_lsi_psnr = st256["methods"]["lsi"]["pearson_r_vs_top2_bg"]["psnr"]
     r_pf_psnr = st256["methods"]["physflow_v5_fast"]["pearson_r_vs_top2_bg"]["psnr"]
-    ax_c.set_xticks(xc); ax_c.set_xticklabels(blbls, fontsize=7.4)
-    ax_c.set_ylabel("PSNR (dB, N = 479) ↑", fontsize=8.2)
-    ax_c.set_ylim(13.5, 22.8)
+    ax_c.set_xticks(xc); ax_c.set_xticklabels(blbls, fontsize=9.0, fontweight="bold")
+    ax_c.set_ylabel("PSNR (dB, N = 479) ↑", fontsize=10.2, fontweight="bold")
+    ax_c.set_ylim(13.5, 23.2)
     ax_c.grid(axis="y", zorder=0)
-    ax_c.legend(loc="lower center", bbox_to_anchor=(0.5, 1.03), ncol=3, frameon=False, fontsize=6.6, columnspacing=0.65, handlelength=1.05, handletextpad=0.3)
-    ax_c.text(0.97, 0.94, f"LSI $r={r_lsi_psnr:+.2f}$\nOurs $r={r_pf_psnr:+.2f}$",
-              transform=ax_c.transAxes, ha="right", va="top", fontsize=6.8, fontweight="bold", color="#000000",
-              bbox=dict(boxstyle="round,pad=0.22", fc="#FFFFFF", ec="#CCCCCC", lw=0.45))
+    ax_c.legend(loc="lower center", bbox_to_anchor=(0.5, 1.03), ncol=3, frameon=False, prop={"size": 8.0, "weight": "bold"}, columnspacing=0.50, handlelength=0.95, handletextpad=0.25)
+    ax_c.text(0.97, 0.95, f"LSI $r={r_lsi_psnr:+.2f}$\nOurs $r={r_pf_psnr:+.2f}$",
+              transform=ax_c.transAxes, ha="right", va="top", fontsize=8.6, fontweight="bold", color="#000000",
+              bbox=dict(boxstyle="round,pad=0.24", fc="#FFFFFF", ec="#BBBBBB", lw=0.55))
 
     # -------------------------------------------------------------------------
     # Bottom-Right Panel (d): RTX 3090 Speed-Realism Pareto (N = 479, Pure V5)
@@ -384,44 +385,44 @@ def make_fig1_teaser(shield: dict, v6_s2: dict, v6_s3: dict, v5_s3: dict, v10: d
     speedup = lsi_sec / max(fast_sec, 1e-6)
 
     pts = [
-        ("ZS-FLOWER", flw_sec, flw_fid, PALETTE["zs_flower"], "D", 4.6, (6, 2), "left"),
-        ("PnP-Flow", pnp_sec, pnp_fid, PALETTE["pnp_flow"], "^", 4.9, (6, 0), "left"),
-        ("LSI (CVPR'25)", lsi_sec, lsi_fid, PALETTE["lsi"], "s", 4.9, (-4, -14), "right"),
-        ("PhysFlow-Fast", fast_sec, fast_fid, PALETTE["phys_base"], "*", 8.4, (0, -14), "center"),
-        ("PhysFlow (Full)", full_sec, full_fid, PALETTE["physflow"], "o", 5.4, (7, -1), "left"),
+        ("ZS-FLOWER", flw_sec, flw_fid, PALETTE["zs_flower"], "D", 5.6, (7, 2), "left"),
+        ("PnP-Flow", pnp_sec, pnp_fid, PALETTE["pnp_flow"], "^", 5.9, (7, 0), "left"),
+        ("LSI (CVPR'25)", lsi_sec, lsi_fid, PALETTE["lsi"], "s", 5.8, (-2, -16), "right"),
+        ("PhysFlow-Fast", fast_sec, fast_fid, PALETTE["phys_base"], "*", 9.6, (10, -16), "center"),
+        ("PhysFlow (Full)", full_sec, full_fid, PALETTE["physflow"], "o", 6.4, (8, -1), "left"),
     ]
-    ax_p.plot([fast_sec, full_sec], [fast_fid, full_fid], color=PALETTE["physflow"], linestyle="-", linewidth=1.30, zorder=4)
+    ax_p.plot([fast_sec, full_sec], [fast_fid, full_fid], color=PALETTE["physflow"], linestyle="-", linewidth=1.60, zorder=4)
     for name, lat, fid_v, col, mk, ms, (dx, dy), ha in pts:
         ax_p.plot(lat, fid_v, marker=mk, markersize=ms, color=col, markeredgecolor="#000000", markeredgewidth=0.15, linestyle="None", zorder=6 if "PhysFlow" in name else 4)
         ax_p.annotate(name, (lat, fid_v), textcoords="offset points", xytext=(dx, dy),
-                      ha=ha, va="center", fontsize=6.9, fontweight="bold" if "PhysFlow" in name else "normal", color="#000000")
+                      ha=ha, va="center", fontsize=8.8, fontweight="bold", color="#000000")
 
     ax_p.annotate(
         "",
-        xy=(fast_sec + 0.08, fast_fid + 4.5),
-        xytext=(lsi_sec - 0.10, lsi_fid + 1.0),
-        arrowprops=dict(arrowstyle="->", color="#000000", lw=0.80, ls="--", connectionstyle="arc3,rad=0.18"),
+        xy=(fast_sec + 0.08, fast_fid + 5.5),
+        xytext=(lsi_sec - 0.12, lsi_fid + 1.0),
+        arrowprops=dict(arrowstyle="->", color="#000000", lw=1.05, ls="--", connectionstyle="arc3,rad=0.18"),
         zorder=3,
     )
-    ax_p.text(1.75, 126.5, rf"$\mathbf{{{speedup:.1f}{{\times}}}}$ faster", ha="center", va="center",
-              fontsize=7.0, fontweight="bold", color="#000000")
+    ax_p.text(1.75, 127.5, rf"$\mathbf{{{speedup:.1f}{{\times}}}}$ faster", ha="center", va="center",
+              fontsize=9.2, fontweight="bold", color="#000000")
     ax_p.set_xlim(0.0, 2.86)
-    ax_p.set_ylim(58.0, 170.0)
-    ax_p.set_xlabel("Latency (s/img, RTX 3090)", fontsize=8.0)
-    ax_p.set_ylabel("Inception-v3 FID ↓", fontsize=8.2)
+    ax_p.set_ylim(54.0, 172.0)
+    ax_p.set_xlabel("Latency (s/img, RTX 3090)", fontsize=10.0, fontweight="bold")
+    ax_p.set_ylabel("Inception-v3 FID ↓", fontsize=10.2, fontweight="bold")
     ax_p.grid(True, zorder=0)
     ax_p.text(0.5, 1.045, "Lower FID & Faster Latency (Bottom-Left Ideal)",
-              transform=ax_p.transAxes, ha="center", va="bottom", fontsize=6.6, style="italic", color="#444444")
+              transform=ax_p.transAxes, ha="center", va="bottom", fontsize=8.4, fontweight="bold", style="italic", color="#222222")
 
     # -------------------------------------------------------------------------
     # Ruler-Straight Unified Bottom Subcaption Baseline for (b), (c), (d)
     # -------------------------------------------------------------------------
     fig.text((PAD_X + x_b_end) * 0.5 / FW, y_bot_cap / FH,
-             "(b) Non-Black Background Shift (M = 256)", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#000000")
+             "(b) Non-Black Background Shift (M = 256)", ha="center", va="bottom", fontsize=9.8, fontweight="bold", color="#000000")
     fig.text((x_c + w_c * 0.5) / FW, y_bot_cap / FH,
-             "(c) Background Invariance (M = 256)", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#000000")
+             "(c) Background Invariance (M = 256)", ha="center", va="bottom", fontsize=9.8, fontweight="bold", color="#000000")
     fig.text((x_d + w_d * 0.5) / FW, y_bot_cap / FH,
-             "(d) Speed–Realism Pareto (N = 479)", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#000000")
+             "(d) Speed–Realism Pareto (N = 479)", ha="center", va="bottom", fontsize=9.8, fontweight="bold", color="#000000")
 
     fig.savefig(FIG_DIR / "fig1_teaser_comparison.pdf", bbox_inches="tight", pad_inches=0.015)
     plt.close(fig)
@@ -462,45 +463,45 @@ def make_fig3_rate_and_noise(p2: dict, extras: dict, v6_s2: dict, v5_s2: dict, v
         ("Text (B0)", p2["rates"]["b0_discrete"], PALETTE["text"], "+", "--", 1.00, 4.0, 2),
     ]
 
-    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.35))
-    fig.subplots_adjust(left=0.048, right=0.996, top=0.81, bottom=0.28, wspace=0.26)
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.68))
+    fig.subplots_adjust(left=0.056, right=0.996, top=0.79, bottom=0.31, wspace=0.29)
 
     handles_ab, labels_ab = [], []
     for lbl, dct, col, mk, ls, lw, ms, z in series:
         ada = [dct[str(r)]["adaface_cos_mean"] for r in rates]
         nme = [np.nan if dct[str(r)]["nme106_mean"] is None else dct[str(r)]["nme106_mean"] for r in rates]
-        h1, = axes[0].plot(x, ada, marker=mk, linestyle=ls, linewidth=lw, markersize=ms, color=col, label=lbl, zorder=z)
-        axes[1].plot(x, nme, marker=mk, linestyle=ls, linewidth=lw, markersize=ms, color=col, label=lbl, zorder=z)
+        h1, = axes[0].plot(x, ada, marker=mk, linestyle=ls, linewidth=lw + 0.25, markersize=ms + 0.8, color=col, label=lbl, zorder=z)
+        axes[1].plot(x, nme, marker=mk, linestyle=ls, linewidth=lw + 0.25, markersize=ms + 0.8, color=col, label=lbl, zorder=z)
         handles_ab.append(h1)
         labels_ab.append(lbl)
 
     ada_f = [pf_fast_dict[str(r)]["adaface_cos_mean"] for r in rates]
     nme_f = [pf_fast_dict[str(r)]["nme106_mean"] for r in rates]
-    h_fast, = axes[0].plot(x, ada_f, marker="*", linestyle="--", linewidth=1.25, markersize=7.4,
+    h_fast, = axes[0].plot(x, ada_f, marker="*", linestyle="--", linewidth=1.50, markersize=8.6,
                            color=PALETTE["phys_base"], markeredgecolor="#000000", markeredgewidth=0.15,
                            label="PhysFlow-Fast (Ours)", zorder=8)
-    axes[1].plot(x, nme_f, marker="*", linestyle="--", linewidth=1.25, markersize=7.4,
+    axes[1].plot(x, nme_f, marker="*", linestyle="--", linewidth=1.50, markersize=8.6,
                  color=PALETTE["phys_base"], markeredgecolor="#000000", markeredgewidth=0.15, zorder=8)
-    axes[0].annotate(f"{ada_f[-1]:.3f}", (4, ada_f[-1]), textcoords="offset points", xytext=(-6, 5),
-                     ha="right", fontsize=7.3, fontweight="bold", color="#000000")
+    axes[0].annotate(f"{ada_f[-1]:.3f}", (4, ada_f[-1]), textcoords="offset points", xytext=(-6, 6),
+                     ha="right", fontsize=9.2, fontweight="bold", color="#000000")
     handles_ab.insert(1, h_fast)
     labels_ab.insert(1, "PhysFlow-Fast (Ours)")
 
-    axes[0].set_xticks(x); axes[0].set_xticklabels(sr_labels, fontsize=7.5)
-    axes[0].set_xlabel("Measurements $M$ (Sampling Rate)", fontsize=8.3)
-    axes[0].set_ylabel("AdaFace IR-101 Cosine ↑", fontsize=8.3)
-    axes[0].set_ylim(-0.025, 0.228)
+    axes[0].set_xticks(x); axes[0].set_xticklabels(sr_labels, fontsize=8.4, fontweight="bold")
+    axes[0].set_xlabel("Measurements $M$ (Sampling Rate)", fontsize=10.0, fontweight="bold")
+    axes[0].set_ylabel("AdaFace IR-101 Cosine ↑", fontsize=10.2, fontweight="bold")
+    axes[0].set_ylim(-0.025, 0.232)
     axes[0].grid(True, zorder=0)
-    axes[0].text(0.5, -0.40, "(a) Identity vs. Sampling Rate", transform=axes[0].transAxes,
-                 ha="center", va="top", fontsize=8.8, fontweight="bold", color="#000000")
+    axes[0].text(0.5, -0.44, "(a) Identity vs. Sampling Rate", transform=axes[0].transAxes,
+                 ha="center", va="top", fontsize=10.4, fontweight="bold", color="#000000")
 
-    axes[1].set_xticks(x); axes[1].set_xticklabels(sr_labels, fontsize=7.5)
-    axes[1].set_xlabel("Measurements $M$ (Sampling Rate)", fontsize=8.3)
-    axes[1].set_ylabel("106-Point Landmark NME ↓", fontsize=8.3)
+    axes[1].set_xticks(x); axes[1].set_xticklabels(sr_labels, fontsize=8.4, fontweight="bold")
+    axes[1].set_xlabel("Measurements $M$ (Sampling Rate)", fontsize=10.0, fontweight="bold")
+    axes[1].set_ylabel("106-Point Landmark NME ↓", fontsize=10.2, fontweight="bold")
     axes[1].set_ylim(0.02, 0.88)
     axes[1].grid(True, zorder=0)
-    axes[1].text(0.5, -0.40, "(b) Geometry vs. Sampling Rate", transform=axes[1].transAxes,
-                 ha="center", va="top", fontsize=8.8, fontweight="bold", color="#000000")
+    axes[1].text(0.5, -0.44, "(b) Geometry vs. Sampling Rate", transform=axes[1].transAxes,
+                 ha="center", va="top", fontsize=10.4, fontweight="bold", color="#000000")
 
     # Align (a)+(b) legend and (c) legend on the exact same vertical midline in figure coordinates
     pos_a = axes[0].get_position()
@@ -508,10 +509,10 @@ def make_fig3_rate_and_noise(p2: dict, extras: dict, v6_s2: dict, v5_s2: dict, v
     pos_c = axes[2].get_position()
     x_mid_ab = 0.5 * (pos_a.x0 + pos_b.x1)
     x_mid_c = 0.5 * (pos_c.x0 + pos_c.x1)
-    y_leg_mid = 0.915
+    y_leg_mid = 0.91
 
     fig.legend(handles_ab, labels_ab, loc="center", bbox_to_anchor=(x_mid_ab, y_leg_mid),
-               ncol=4, frameon=False, fontsize=7.4, columnspacing=0.90, handlelength=2.0)
+               ncol=4, frameon=False, prop={"size": 8.4, "weight": "bold"}, columnspacing=0.65, handlelength=1.7)
 
     # Panel (c): Six-Axis Sensor Noise Robustness at M=64 (Clean ZS-FLOWER, LSI, Pure V5 PhysFlow)
     n_keys = ["clean", "gaussian", "poisson_gaussian", "gain_bias", "dropout", "combined"]
@@ -526,16 +527,16 @@ def make_fig3_rate_and_noise(p2: dict, extras: dict, v6_s2: dict, v5_s2: dict, v
                      width=w * 0.90, color=PALETTE["lsi"], edgecolor="none", linewidth=0, label="LSI (CVPR'25)", zorder=3)
     b3 = axes[2].bar(xn + w, [pf_noise[k]["psnr_mean"] for k in n_keys],
                      width=w * 0.90, color=PALETTE["physflow"], edgecolor="none", linewidth=0, label="PhysFlow (Ours)", zorder=3)
-    axes[2].set_xticks(xn); axes[2].set_xticklabels(n_lbl, fontsize=6.6)
-    axes[2].set_xlabel("Sensor Perturbation Regime ($M = 64$)", fontsize=8.3)
-    axes[2].set_ylabel("Reconstruction PSNR (dB) ↑", fontsize=8.3)
+    axes[2].set_xticks(xn); axes[2].set_xticklabels(n_lbl, fontsize=7.8, fontweight="bold")
+    axes[2].set_xlabel("Sensor Perturbation Regime ($M = 64$)", fontsize=10.0, fontweight="bold")
+    axes[2].set_ylabel("Reconstruction PSNR (dB) ↑", fontsize=10.2, fontweight="bold")
     axes[2].set_ylim(0.0, 20.5)
     axes[2].grid(axis="y", zorder=0)
     fig.legend([b1, b2, b3], ["ZS-FLOWER", "LSI (CVPR'25)", "PhysFlow (Ours)"],
                loc="center", bbox_to_anchor=(x_mid_c, y_leg_mid),
-               ncol=3, frameon=False, fontsize=7.3, columnspacing=0.75, handletextpad=0.38)
-    axes[2].text(0.5, -0.40, "(c) Sensor Noise Robustness (M = 64)", transform=axes[2].transAxes,
-                 ha="center", va="top", fontsize=8.8, fontweight="bold", color="#000000")
+               ncol=3, frameon=False, prop={"size": 8.2, "weight": "bold"}, columnspacing=0.55, handletextpad=0.30, handlelength=1.1)
+    axes[2].text(0.5, -0.44, "(c) Sensor Noise Robustness (M = 64)", transform=axes[2].transAxes,
+                 ha="center", va="top", fontsize=10.4, fontweight="bold", color="#000000")
 
     fig.savefig(FIG_DIR / "fig3_rate_and_noise.pdf", bbox_inches="tight", pad_inches=0.015)
     plt.close(fig)
@@ -580,14 +581,14 @@ def make_fig4_multirate_and_curves(v7_mr: dict) -> None:
     h_mos, w_mos = mos_a.shape[:2]
     FW = 12.80
     PAD_L, PAD_R = 0.01, 0.02
-    GUTTER_MID = 0.56
-    w_a = 6.50
-    h_a = w_a * (h_mos / w_mos)          # Exact mosaic height (~4.41 in)
+    GUTTER_MID = 0.68
+    w_a = 6.24
+    h_a = w_a * (h_mos / w_mos)          # Exact mosaic height (~4.24 in)
 
     y_cap_in = 0.16                       # Shared figure-level subcaption baseline (identical for (a) & (b))
     y_bot_edge = 0.44                     # Bottom visual line: (a) mosaic bottom == (b) x-axis label bottom
     y_top_edge = y_bot_edge + h_a         # Top visual line: (a) mosaic top == (b) top-row axes top spine
-    h_hdr = 0.50                          # Shared top header band: (a) column headers == (b) 2-row legend
+    h_hdr = 0.62                          # Shared top header band: (a) column headers == (b) 2-row legend
     FH = y_top_edge + h_hdr
 
     fig = plt.figure(figsize=(FW, FH))
@@ -600,26 +601,26 @@ def make_fig4_multirate_and_curves(v7_mr: dict) -> None:
         sp.set_visible(False)
     hdrs_a = ["Ground\nTruth", "0.10%\n(M=64)", "0.39%\n(M=256)", "1.56%\n(M=1024)", "6.25%\n(M=4096)", "12.5%\n(M=8192)"]
     # Place (a) column headers centered inside the exact same top header band as (b)'s legend
-    y_hdr_mid_fig = (y_top_edge + 0.25) / FH
+    y_hdr_mid_fig = (y_top_edge + 0.30) / FH
     for ci, ch in enumerate(hdrs_a):
         x_col_fig = (PAD_L + w_a * ((ci * (sa + pa) + sa * 0.5) / w_mos)) / FW
         fig.text(x_col_fig, y_hdr_mid_fig, ch, ha="center", va="center",
-                 fontsize=7.3, fontweight="bold", color="#000000", linespacing=1.08)
+                 fontsize=9.3, fontweight="bold", color="#000000", linespacing=1.06)
     fig.text(
         (PAD_L + w_a * 0.5) / FW, y_cap_in / FH,
         "(a) Extreme-to-Standard 2D Walsh-Hadamard {0,1} Recovery (0.10%–12.5%)",
-        ha="center", va="center", fontsize=8.4, fontweight="bold", color="#000000",
+        ha="center", va="center", fontsize=10.2, fontweight="bold", color="#000000",
     )
 
     # Panel (b): 2x2 quantitative subplots spanning exact top=y_top_edge and bottom x-label flush with y_bot_edge
     x_b_left = PAD_L + w_a + GUTTER_MID
     x_b_right = FW - PAD_R
-    y_b_bot_spine = y_bot_edge + 0.34     # Leaves exact 0.34 in for x-ticks + "Sampling Rate (SR)" -> flush with y_bot_edge!
+    y_b_bot_spine = y_bot_edge + 0.44     # Leaves room for bold x-ticks + "Sampling Rate (SR)" -> flush with y_bot_edge!
     gs_b = fig.add_gridspec(
         2, 2,
         left=x_b_left / FW, right=x_b_right / FW,
         top=y_top_edge / FH, bottom=y_b_bot_spine / FH,
-        hspace=0.32, wspace=0.36,
+        hspace=0.34, wspace=0.38,
     )
     rates_k = ["64", "256", "1024", "4096", "8192"]
     x_lbls = ["0.10%", "0.39%", "1.56%", "6.25%", "12.5%"]
@@ -627,21 +628,21 @@ def make_fig4_multirate_and_curves(v7_mr: dict) -> None:
     rd = v7_mr["rates"]
 
     m_styles = [
-        ("PhysFlow (Ours)", "physflow", PALETTE["physflow"], "o", "-", 1.50, 4.4, 7),
-        ("Wiener-LMMSE", "wiener_lmmse", PALETTE["wiener"], "v", (0, (3, 1, 1, 1)), 1.15, 3.8, 4),
-        ("PnP-Flow (ICLR'25)", "pnp_flow", PALETTE["pnp_flow"], "^", "-.", 1.20, 3.8, 5),
-        ("ZS-FLOWER (ICLR'26)", "zs_flower", PALETTE["zs_flower"], "D", ":", 1.15, 3.5, 3),
-        ("TV-FISTA (Gray)", "tv_fista", PALETTE["text"], "s", "--", 1.10, 3.4, 2),
+        ("PhysFlow (Ours)", "physflow", PALETTE["physflow"], "o", "-", 1.85, 5.4, 7),
+        ("Wiener-LMMSE", "wiener_lmmse", PALETTE["wiener"], "v", (0, (3, 1, 1, 1)), 1.45, 4.6, 4),
+        ("PnP-Flow (ICLR'25)", "pnp_flow", PALETTE["pnp_flow"], "^", "-.", 1.50, 4.6, 5),
+        ("ZS-FLOWER (ICLR'26)", "zs_flower", PALETTE["zs_flower"], "D", ":", 1.45, 4.4, 3),
+        ("TV-FISTA (Gray)", "tv_fista", PALETTE["text"], "s", "--", 1.35, 4.2, 2),
     ]
 
     metrics_cfg = [
-        (0, 0, "psnr_mean", "PSNR (dB) ↑", (13.8, 25.8)),
-        (0, 1, "lpips_mean", "Perceptual LPIPS ↓", (0.20, 0.80)),
-        (1, 0, "adaface_cos_mean", "AdaFace Cosine ↑", (-0.10, 1.07)),
-        (1, 1, "nme106_mean", "106-pt Landmark NME ↓", (-0.015, 0.40)),
+        (0, 0, "psnr_mean", "PSNR (dB) ↑", (13.6, 26.2)),
+        (0, 1, "lpips_mean", "Perceptual LPIPS ↓", (0.19, 0.82)),
+        (1, 0, "adaface_cos_mean", "AdaFace Cosine ↑", (-0.12, 1.12)),
+        (1, 1, "nme106_mean", "106-pt Landmark NME ↓", (-0.018, 0.42)),
     ]
 
-    halo = dict(boxstyle="round,pad=0.10", fc="#FFFFFF", ec="none", alpha=0.82)
+    halo = dict(boxstyle="round,pad=0.10", fc="#FFFFFF", ec="none", alpha=0.86)
     handles_mr, labels_mr = [], []
     axes_b = []
     for ri, ci, mkey, ylabel, ylim in metrics_cfg:
@@ -658,12 +659,13 @@ def make_fig4_multirate_and_curves(v7_mr: dict) -> None:
                     all_pts.append((v, xi, mk))
 
         ax.set_xticks(xr)
-        ax.set_xticklabels(x_lbls, fontsize=6.5)
-        ax.set_ylabel(ylabel, fontsize=7.4)
+        ax.set_xticklabels(x_lbls, fontsize=8.2, fontweight="bold")
+        ax.tick_params(axis="y", labelsize=8.6)
+        ax.set_ylabel(ylabel, fontsize=9.6, fontweight="bold")
         ax.set_ylim(*ylim)
         ax.grid(True, zorder=0)
         if ri == 1:
-            ax.set_xlabel("Sampling Rate (SR)", fontsize=7.3, labelpad=2.5)
+            ax.set_xlabel("Sampling Rate (SR)", fontsize=9.4, fontweight="bold", labelpad=3.0)
 
         # Annotate BOTH overall highest (max) and overall lowest (min) values cleanly on every subplot
         min_v, min_x, min_m = min(all_pts, key=lambda p: p[0])
@@ -671,37 +673,37 @@ def make_fig4_multirate_and_curves(v7_mr: dict) -> None:
         pf_last = float(rd["8192"]["physflow"][mkey])
 
         if mkey == "psnr_mean":
-            ax.annotate(f"Max {max_v:.2f}", (max_x, max_v), textcoords="offset points", xytext=(-2, 5),
-                        ha="right", fontsize=6.3, fontweight="bold", color=PALETTE["physflow"], bbox=halo)
-            ax.annotate(f"Min {min_v:.2f}", (min_x, min_v), textcoords="offset points", xytext=(3, -9),
-                        ha="left", fontsize=6.1, fontweight="bold", color="#444444", bbox=halo)
+            ax.annotate(f"Max {max_v:.2f}", (max_x, max_v), textcoords="offset points", xytext=(-2, 6),
+                        ha="right", fontsize=8.4, fontweight="bold", color=PALETTE["physflow"], bbox=halo)
+            ax.annotate(f"Min {min_v:.2f}", (min_x, min_v), textcoords="offset points", xytext=(3, -11),
+                        ha="left", fontsize=8.2, fontweight="bold", color="#222222", bbox=halo)
         elif mkey == "lpips_mean":
-            ax.annotate(f"Max {max_v:.3f}", (max_x, max_v), textcoords="offset points", xytext=(4, 4),
-                        ha="left", fontsize=6.1, fontweight="bold", color="#444444", bbox=halo)
-            ax.annotate(f"Min {min_v:.3f}", (min_x, min_v), textcoords="offset points", xytext=(-2, -10),
-                        ha="right", fontsize=6.3, fontweight="bold", color=PALETTE["physflow"], bbox=halo)
+            ax.annotate(f"Max {max_v:.3f}", (max_x, max_v), textcoords="offset points", xytext=(4, 5),
+                        ha="left", fontsize=8.2, fontweight="bold", color="#222222", bbox=halo)
+            ax.annotate(f"Min {min_v:.3f}", (min_x, min_v), textcoords="offset points", xytext=(-2, -12),
+                        ha="right", fontsize=8.4, fontweight="bold", color=PALETTE["physflow"], bbox=halo)
         elif mkey == "adaface_cos_mean":
-            ax.annotate(f"Max {max_v:.3f} (Gray)", (max_x, max_v), textcoords="offset points", xytext=(-2, 5),
-                        ha="right", fontsize=5.8, fontweight="bold", color="#555555", bbox=halo)
-            ax.annotate(f"Ours {pf_last:.3f}", (4, pf_last), textcoords="offset points", xytext=(-20, -1),
-                        ha="right", fontsize=6.1, fontweight="bold", color=PALETTE["physflow"], bbox=halo)
-            ax.annotate(f"Min {min_v:.3f}", (min_x, min_v), textcoords="offset points", xytext=(3, -9),
-                        ha="left", fontsize=6.1, fontweight="bold", color="#444444", bbox=halo)
+            ax.annotate(f"Max {max_v:.3f} (Gray)", (max_x, max_v), textcoords="offset points", xytext=(-2, 6),
+                        ha="right", fontsize=7.8, fontweight="bold", color="#333333", bbox=halo)
+            ax.annotate(f"Ours {pf_last:.3f}", (4, pf_last), textcoords="offset points", xytext=(-22, -2),
+                        ha="right", fontsize=8.2, fontweight="bold", color=PALETTE["physflow"], bbox=halo)
+            ax.annotate(f"Min {min_v:.3f}", (min_x, min_v), textcoords="offset points", xytext=(3, -11),
+                        ha="left", fontsize=8.2, fontweight="bold", color="#222222", bbox=halo)
         elif mkey == "nme106_mean":
-            ax.annotate(f"Max {max_v:.3f}", (max_x, max_v), textcoords="offset points", xytext=(5, 2),
-                        ha="left", fontsize=6.1, fontweight="bold", color="#444444", bbox=halo)
-            ax.annotate(f"Min {min_v:.4f}", (min_x, min_v), textcoords="offset points", xytext=(-14, 15),
-                        ha="right", fontsize=6.3, fontweight="bold", color=PALETTE["physflow"], bbox=halo,
-                        arrowprops=dict(arrowstyle="->", color=PALETTE["physflow"], lw=0.65, shrinkA=0, shrinkB=2))
+            ax.annotate(f"Max {max_v:.3f}", (max_x, max_v), textcoords="offset points", xytext=(5, 3),
+                        ha="left", fontsize=8.2, fontweight="bold", color="#222222", bbox=halo)
+            ax.annotate(f"Min {min_v:.4f}", (min_x, min_v), textcoords="offset points", xytext=(-12, 18),
+                        ha="right", fontsize=8.4, fontweight="bold", color=PALETTE["physflow"], bbox=halo,
+                        arrowprops=dict(arrowstyle="->", color=PALETTE["physflow"], lw=0.85, shrinkA=0, shrinkB=2))
 
     # Align (b)'s legend inside the exact same top header band as (a)'s column titles
     x_b_mid_fig = (0.5 * (x_b_left + x_b_right)) / FW
     fig.legend(handles_mr, labels_mr, loc="center", bbox_to_anchor=(x_b_mid_fig, y_hdr_mid_fig),
-               ncol=3, frameon=False, fontsize=6.7, columnspacing=0.80, handlelength=1.55)
+               ncol=3, frameon=False, prop={"size": 8.6, "weight": "bold"}, columnspacing=0.60, handlelength=1.45, handletextpad=0.35)
     fig.text(
         x_b_mid_fig, y_cap_in / FH,
         "(b) Extreme-to-Standard Quantitative Scaling (N = 45, 0.10%–12.5%)",
-        ha="center", va="center", fontsize=8.4, fontweight="bold", color="#000000",
+        ha="center", va="center", fontsize=10.2, fontweight="bold", color="#000000",
     )
 
     fig.savefig(FIG_DIR / "fig6_m256_and_failures.pdf", bbox_inches="tight", pad_inches=0.015)
@@ -760,13 +762,13 @@ def make_fig_s1_wflw_external(p3_ext: dict, v5_s2: dict) -> None:
     W_USABLE = FW - 2 * PAD_X
     h_top = W_USABLE * (H / W)
 
-    y_leg_bot = 0.06
-    y_bot_cap = 0.34
-    y_bot_ax = 0.78
-    h_bot_ax = 1.85
-    y_top_cap = y_bot_ax + h_bot_ax + 0.36
-    y_top_img = y_top_cap + 0.28
-    FH = y_top_img + h_top + 0.42
+    y_leg_bot = 0.05
+    y_bot_cap = 0.38
+    y_bot_ax = 0.88
+    h_bot_ax = 1.90
+    y_top_cap = y_bot_ax + h_bot_ax + 0.38
+    y_top_img = y_top_cap + 0.30
+    FH = y_top_img + h_top + 0.50
 
     def box_s1(x: float, y: float, w_in: float, h_in: float) -> list[float]:
         return [x / FW, y / FH, w_in / FW, h_in / FH]
@@ -783,13 +785,13 @@ def make_fig_s1_wflw_external(p3_ext: dict, v5_s2: dict) -> None:
     for x_start in (0, 4 * s + 3 * pad + mid_gap):
         for ci, htxt in enumerate(hdrs):
             cx = x_start + ci * (s + pad) + s * 0.5
-            ax_top.text(cx, -24, htxt, ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#000000", linespacing=1.06)
+            ax_top.text(cx, -24, htxt, ha="center", va="bottom", fontsize=9.6, fontweight="bold", color="#000000", linespacing=1.05)
     for ri, (s_left, s_right) in enumerate(pairs):
-        y_lbl = row_y_centers[ri] + s + 48
-        ax_top.text(2 * s + 1.5 * pad, y_lbl, f"Subset: {sub_names[s_left]}", ha="center", va="center", fontsize=8.6, fontweight="bold", color="#000000")
-        ax_top.text(6 * s + 4.5 * pad + mid_gap, y_lbl, f"Subset: {sub_names[s_right]}", ha="center", va="center", fontsize=8.6, fontweight="bold", color="#000000")
+        y_lbl = row_y_centers[ri] + s + 52
+        ax_top.text(2 * s + 1.5 * pad, y_lbl, f"Subset: {sub_names[s_left]}", ha="center", va="center", fontsize=10.2, fontweight="bold", color="#000000")
+        ax_top.text(6 * s + 4.5 * pad + mid_gap, y_lbl, f"Subset: {sub_names[s_right]}", ha="center", va="center", fontsize=10.2, fontweight="bold", color="#000000")
     fig.text(0.5, y_top_cap / FH, "(a) Qualitative Generalization Across Six Challenging WFLW Subsets (M = 64)",
-             ha="center", va="bottom", fontsize=9.0, fontweight="bold", color="#000000")
+             ha="center", va="bottom", fontsize=10.5, fontweight="bold", color="#000000")
 
     subs = ["pose", "expression", "illumination", "makeup", "occlusion", "blur"]
     sub_short = ["Pose", "Expr.", "Illum.", "Makeup", "Occl.", "Blur"]
@@ -802,8 +804,8 @@ def make_fig_s1_wflw_external(p3_ext: dict, v5_s2: dict) -> None:
         ("b3_physflow", PALETTE["physflow"], "PhysFlow (Ours)"),
     ]
 
-    ylbl_pad = 0.54
-    mid_bar_gap = 0.36
+    ylbl_pad = 0.64
+    mid_bar_gap = 0.34
     w_bar_ax = 0.5 * (W_USABLE - 2 * ylbl_pad - mid_bar_gap)
     x_nme = PAD_X + ylbl_pad
     x_psnr = x_nme + w_bar_ax + mid_bar_gap + ylbl_pad
@@ -819,23 +821,23 @@ def make_fig_s1_wflw_external(p3_ext: dict, v5_s2: dict) -> None:
         ax_nme.bar(xs + off, v_nme, width=w * 0.90, color=col, edgecolor="none", linewidth=0, label=lbl, zorder=3)
         ax_psnr.bar(xs + off, v_psnr, width=w * 0.90, color=col, edgecolor="none", linewidth=0, label=lbl, zorder=3)
 
-    ax_nme.set_xticks(xs); ax_nme.set_xticklabels(sub_short, fontsize=8.4)
-    ax_nme.set_ylabel("106-Point Landmark NME ↓", fontsize=8.5)
+    ax_nme.set_xticks(xs); ax_nme.set_xticklabels(sub_short, fontsize=9.6, fontweight="bold")
+    ax_nme.set_ylabel("106-Point Landmark NME ↓", fontsize=10.2, fontweight="bold")
     ax_nme.set_ylim(0.0, 2.55)
     ax_nme.grid(axis="y", zorder=0)
     fig.text((x_nme + 0.5 * w_bar_ax) / FW, y_bot_cap / FH, "(b) Per-Subset Landmark Error (M = 64)",
-             ha="center", va="bottom", fontsize=9.0, fontweight="bold", color="#000000")
+             ha="center", va="bottom", fontsize=10.5, fontweight="bold", color="#000000")
 
-    ax_psnr.set_xticks(xs); ax_psnr.set_xticklabels(sub_short, fontsize=8.4)
-    ax_psnr.set_ylabel("Reconstruction PSNR (dB) ↑", fontsize=8.5)
+    ax_psnr.set_xticks(xs); ax_psnr.set_xticklabels(sub_short, fontsize=9.6, fontweight="bold")
+    ax_psnr.set_ylabel("Reconstruction PSNR (dB) ↑", fontsize=10.2, fontweight="bold")
     ax_psnr.set_ylim(0.0, 21.0)
     ax_psnr.grid(axis="y", zorder=0)
     fig.text((x_psnr + 0.5 * w_bar_ax) / FW, y_bot_cap / FH, "(c) Per-Subset Reconstruction PSNR (M = 64)",
-             ha="center", va="bottom", fontsize=9.0, fontweight="bold", color="#000000")
+             ha="center", va="bottom", fontsize=10.5, fontweight="bold", color="#000000")
 
     handles, labels_l = ax_psnr.get_legend_handles_labels()
     fig.legend(handles, labels_l, loc="lower center", bbox_to_anchor=(0.5, y_leg_bot / FH),
-               ncol=4, frameon=False, fontsize=8.4, columnspacing=1.5)
+               ncol=4, frameon=False, prop={"size": 9.6, "weight": "bold"}, columnspacing=1.3)
 
     fig.savefig(FIG_DIR / "fig4_wflw_external.pdf", bbox_inches="tight", pad_inches=0.015)
     plt.close(fig)
@@ -847,21 +849,21 @@ def make_fig_s4_downstream_pareto(p2: dict, p3_down: dict, extras: dict, v5_s2: 
     xf = np.arange(len(fracs))
     cv = extras["downstream_5fold_cv_m64"]["methods"]
 
-    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.35))
-    fig.subplots_adjust(left=0.052, right=0.946, top=0.81, bottom=0.28, wspace=0.28)
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.68))
+    fig.subplots_adjust(left=0.060, right=0.936, top=0.79, bottom=0.31, wspace=0.32)
 
     style = [
-        ("physflow_factorized", PALETTE["physflow"], "o", "-", 1.45, "PhysFlow (Ours)"),
-        ("lsi_latent", PALETTE["lsi"], "s", "--", 1.25, "LSI Latent (CVPR'25)"),
-        ("text_only_sem", PALETTE["pnp_flow"], "^", "-.", 1.15, "Text Semantic ($\\mathbf{C}_{\\mathrm{sem}}$)"),
-        ("raw_measurement", PALETTE["raw"], "d", ":", 1.10, "Raw Meas. ($\\mathbf{y}_{\\mathcal{S}}$)"),
+        ("physflow_factorized", PALETTE["physflow"], "o", "-", 1.75, "PhysFlow (Ours)"),
+        ("lsi_latent", PALETTE["lsi"], "s", "--", 1.50, "LSI Latent (CVPR'25)"),
+        ("text_only_sem", PALETTE["pnp_flow"], "^", "-.", 1.40, "Text Semantic ($\\mathbf{C}_{\\mathrm{sem}}$)"),
+        ("raw_measurement", PALETTE["raw"], "d", ":", 1.35, "Raw Meas. ($\\mathbf{y}_{\\mathcal{S}}$)"),
     ]
     handles_d, labels_d = [], []
     for key, col, mk, ls, lw, lbl in style:
         accs = [p3_down["attr40"][key][f]["shallow"]["mean_acc"] * 100.0 for f in fracs]
         nmes = [p3_down["landmarks106"][key][f]["linear"]["nme106"] for f in fracs]
-        h, = axes[0].plot(xf, accs, marker=mk, linestyle=ls, color=col, linewidth=lw, markersize=4.1, label=lbl, zorder=4 if key == "physflow_factorized" else 3)
-        axes[1].plot(xf, nmes, marker=mk, linestyle=ls, color=col, linewidth=lw, markersize=4.1, label=lbl, zorder=4 if key == "physflow_factorized" else 3)
+        h, = axes[0].plot(xf, accs, marker=mk, linestyle=ls, color=col, linewidth=lw, markersize=5.0, label=lbl, zorder=4 if key == "physflow_factorized" else 3)
+        axes[1].plot(xf, nmes, marker=mk, linestyle=ls, color=col, linewidth=lw, markersize=5.0, label=lbl, zorder=4 if key == "physflow_factorized" else 3)
         handles_d.append(h); labels_d.append(lbl)
 
     x_cv = 3.65
@@ -870,36 +872,36 @@ def make_fig_s4_downstream_pareto(p2: dict, p3_down: dict, extras: dict, v5_s2: 
         s_acc = cv[key]["attr_acc_std"] * 100.0
         m_nme = cv[key]["nme106_mean"]
         s_nme = cv[key]["nme106_std"]
-        axes[0].errorbar(x_cv, m_acc, yerr=s_acc, fmt=mk, color=col, markersize=4.3, capsize=2.4, elinewidth=0.85, zorder=5)
-        axes[1].errorbar(x_cv, m_nme, yerr=s_nme, fmt=mk, color=col, markersize=4.3, capsize=2.4, elinewidth=0.85, zorder=5)
+        axes[0].errorbar(x_cv, m_acc, yerr=s_acc, fmt=mk, color=col, markersize=5.0, capsize=2.8, elinewidth=1.0, zorder=5)
+        axes[1].errorbar(x_cv, m_nme, yerr=s_nme, fmt=mk, color=col, markersize=5.0, capsize=2.8, elinewidth=1.0, zorder=5)
 
     for ax in (axes[0], axes[1]):
-        ax.axvline(3.32, color="#777777", linestyle=":", linewidth=0.65)
+        ax.axvline(3.32, color="#777777", linestyle=":", linewidth=0.75)
         ax.set_xticks([0, 1, 2, 3, x_cv])
-        ax.set_xticklabels(["1%", "5%", "10%", "100%", "5-CV"], fontsize=7.6)
+        ax.set_xticklabels(["1%", "5%", "10%", "100%", "5-CV"], fontsize=8.8, fontweight="bold")
         ax.set_xlim(-0.25, 4.05)
-        ax.set_xlabel("Labeled Fraction / 5-Fold CV ($M = 64$)", fontsize=8.3)
+        ax.set_xlabel("Labeled Fraction / 5-Fold CV ($M = 64$)", fontsize=9.8, fontweight="bold")
         ax.grid(True, zorder=0)
 
-    axes[0].set_ylabel("CelebA 40-Attribute Acc. (%) ↑", fontsize=8.3)
+    axes[0].set_ylabel("CelebA 40-Attribute Acc. (%) ↑", fontsize=10.0, fontweight="bold")
     axes[0].set_ylim(77.0, 86.2)
-    axes[0].text(0.5, -0.38, "(a) 40-Attribute Transfer", transform=axes[0].transAxes,
-                 ha="center", va="top", fontsize=8.8, fontweight="bold", color="#000000")
+    axes[0].text(0.5, -0.42, "(a) 40-Attribute Transfer", transform=axes[0].transAxes,
+                 ha="center", va="top", fontsize=10.4, fontweight="bold", color="#000000")
 
-    axes[1].set_ylabel("106-Point Landmark NME ↓", fontsize=8.3)
+    axes[1].set_ylabel("106-Point Landmark NME ↓", fontsize=10.0, fontweight="bold")
     axes[1].set_ylim(0.048, 0.118)
-    axes[1].text(0.5, -0.38, "(b) 106-Point Landmark Transfer", transform=axes[1].transAxes,
-                 ha="center", va="top", fontsize=8.8, fontweight="bold", color="#000000")
+    axes[1].text(0.5, -0.42, "(b) 106-Point Landmark Transfer", transform=axes[1].transAxes,
+                 ha="center", va="top", fontsize=10.4, fontweight="bold", color="#000000")
 
     pos_a = axes[0].get_position()
     pos_b = axes[1].get_position()
     pos_c = axes[2].get_position()
     x_mid_ab = 0.5 * (pos_a.x0 + pos_b.x1)
     x_mid_c = 0.5 * (pos_c.x0 + pos_c.x1)
-    y_leg_mid = 0.915
+    y_leg_mid = 0.91
 
     fig.legend(handles_d, labels_d, loc="center", bbox_to_anchor=(x_mid_ab, y_leg_mid),
-               ncol=4, frameon=False, fontsize=7.6, columnspacing=1.0)
+               ncol=4, frameon=False, prop={"size": 8.6, "weight": "bold"}, columnspacing=0.75, handlelength=1.6)
 
     # Panel (c): Speed-Quality Pareto (M=64: Base Flow vs Pure VAE-Free V5 Fast & Full)
     steps_list = sorted(int(k) for k in p2["pareto_m64"].keys())
@@ -921,39 +923,39 @@ def make_fig_s4_downstream_pareto(p2: dict, p3_down: dict, extras: dict, v5_s2: 
     ax_p2.spines["top"].set_visible(False)
     ax_p2.spines["right"].set_visible(True)
     ax_p2.spines["right"].set_color("#000000")
-    ax_p2.spines["right"].set_linewidth(0.65)
+    ax_p2.spines["right"].set_linewidth(0.78)
 
-    l1 = ax_p.plot(secs, adas, "o-", color=PALETTE["phys_base"], linewidth=1.15, markersize=3.8, label="Base Flow AdaFace ↑", zorder=3)
-    l2 = ax_p2.plot(secs, lpips_l, "s--", color=PALETTE["pnp_flow"], linewidth=1.15, markersize=3.6, label="Base Flow LPIPS ↓", zorder=3)
+    l1 = ax_p.plot(secs, adas, "o-", color=PALETTE["phys_base"], linewidth=1.40, markersize=4.6, label="Base Flow AdaFace ↑", zorder=3)
+    l2 = ax_p2.plot(secs, lpips_l, "s--", color=PALETTE["pnp_flow"], linewidth=1.40, markersize=4.4, label="Base Flow LPIPS ↓", zorder=3)
 
-    l3 = ax_p.plot([fast_sec, full_sec], [fast_ada, full_ada], "*-", color=PALETTE["physflow"], linewidth=1.40, markersize=7.8,
+    l3 = ax_p.plot([fast_sec, full_sec], [fast_ada, full_ada], "*-", color=PALETTE["physflow"], linewidth=1.65, markersize=8.8,
                    markeredgecolor="#000000", markeredgewidth=0.15, label="PhysFlow AdaFace ↑", zorder=6)
-    l4 = ax_p2.plot([fast_sec, full_sec], [fast_lp, full_lp], "D--", color=PALETTE["lsi"], linewidth=1.30, markersize=4.4,
+    l4 = ax_p2.plot([fast_sec, full_sec], [fast_lp, full_lp], "D--", color=PALETTE["lsi"], linewidth=1.55, markersize=5.2,
                     markeredgecolor="#000000", markeredgewidth=0.15, label="PhysFlow LPIPS ↓", zorder=5)
 
-    ax_p.axvline(p2["timings_sec_per_img_m64"]["lsi"], color=PALETTE["lsi"], linestyle=":", linewidth=0.95, zorder=2)
-    ax_p.text(p2["timings_sec_per_img_m64"]["lsi"] - 0.06, 0.072, "LSI\n(2.57s)", ha="right", va="top",
-              fontsize=7.0, color="#000000", fontweight="bold")
+    ax_p.axvline(p2["timings_sec_per_img_m64"]["lsi"], color=PALETTE["lsi"], linestyle=":", linewidth=1.10, zorder=2)
+    ax_p.text(p2["timings_sec_per_img_m64"]["lsi"] - 0.08, 0.056, "LSI\n(2.57s)", ha="right", va="top",
+              fontsize=8.4, color="#000000", fontweight="bold")
 
-    ax_p.annotate(f"Fast\n({fast_sec:.2f}s)", (fast_sec, fast_ada), textcoords="offset points", xytext=(6, -12),
-                  ha="left", va="top", fontsize=6.8, fontweight="bold", color="#000000")
-    ax_p.annotate(f"Full\n({full_sec:.2f}s)", (full_sec, full_ada), textcoords="offset points", xytext=(8, -10),
-                  ha="left", va="top", fontsize=6.8, fontweight="bold", color="#000000")
+    ax_p.annotate(f"Fast\n({fast_sec:.2f}s)", (fast_sec, fast_ada), textcoords="offset points", xytext=(5, -13),
+                  ha="left", va="top", fontsize=8.2, fontweight="bold", color="#000000")
+    ax_p.annotate(f"Full\n({full_sec:.2f}s)", (full_sec, full_ada), textcoords="offset points", xytext=(8, -11),
+                  ha="left", va="top", fontsize=8.2, fontweight="bold", color="#000000")
 
     ax_p.set_xlim(0.0, 2.95)
-    ax_p.set_ylim(0.022, 0.078)
+    ax_p.set_ylim(0.022, 0.079)
     ax_p2.set_ylim(0.500, 0.675)
-    ax_p.set_xlabel("Latency / 512px Image (s, RTX 3090)", fontsize=8.3, color="#000000")
-    ax_p.set_ylabel("AdaFace Cosine ↑", fontsize=8.3, color="#000000")
-    ax_p2.set_ylabel("Perceptual LPIPS ↓", fontsize=8.3, color="#000000")
+    ax_p.set_xlabel("Latency / 512px Image (s, RTX 3090)", fontsize=9.8, fontweight="bold", color="#000000")
+    ax_p.set_ylabel("AdaFace Cosine ↑", fontsize=10.0, fontweight="bold", color="#000000")
+    ax_p2.set_ylabel("Perceptual LPIPS ↓", fontsize=10.0, fontweight="bold", color="#000000")
     ax_p.tick_params(axis="y", colors="#000000")
     ax_p2.tick_params(axis="y", colors="#000000")
     ax_p.grid(True, zorder=0)
     lines_all = l1 + l2 + l3 + l4
     fig.legend(lines_all, [ln.get_label() for ln in lines_all], loc="center", bbox_to_anchor=(x_mid_c, y_leg_mid),
-               ncol=2, frameon=False, fontsize=6.9, columnspacing=0.65, handlelength=1.5)
-    ax_p.text(0.5, -0.38, "(c) Speed–Quality Pareto (M = 64)", transform=ax_p.transAxes,
-              ha="center", va="top", fontsize=8.8, fontweight="bold", color="#000000")
+               ncol=2, frameon=False, prop={"size": 7.6, "weight": "bold"}, columnspacing=0.80, handlelength=1.45, handletextpad=0.38)
+    ax_p.text(0.5, -0.42, "(c) Speed–Quality Pareto (M = 64)", transform=ax_p.transAxes,
+              ha="center", va="top", fontsize=10.4, fontweight="bold", color="#000000")
 
     fig.savefig(FIG_DIR / "fig5_downstream_pareto.pdf", bbox_inches="tight", pad_inches=0.015)
     plt.close(fig)
@@ -999,12 +1001,12 @@ def make_fig_s3_stage_and_failures() -> None:
     FW = 12.20
     PAD_X = 0.01
     W_USABLE = FW - 2 * PAD_X
-    w_mid_lbl = 0.86
+    w_mid_lbl = 1.04
     w_panel = 0.5 * (W_USABLE - w_mid_lbl)
     h_panel = w_panel * (h_m / w_m)
     y_cap = 0.05
-    y_bot = 0.34
-    FH = y_bot + h_panel + 0.42
+    y_bot = 0.38
+    FH = y_bot + h_panel + 0.52
 
     def box_s3(x: float, y: float, w_in: float, h_in: float) -> list[float]:
         return [x / FW, y / FH, w_in / FW, h_in / FH]
@@ -1017,9 +1019,9 @@ def make_fig_s3_stage_and_failures() -> None:
     for sp in ax_a.spines.values():
         sp.set_visible(False)
     for ci, ch in enumerate(["Wiener-\nLMMSE", "LP-Flow\n(Stage 2)", "+TV-L1\n(Hazy)", "+Self-Ref.\n(B/16, Ours)"]):
-        ax_a.text(ci * (sa + pa) + sa * 0.5, -18, ch, ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#000000", linespacing=1.06)
+        ax_a.text(ci * (sa + pa) + sa * 0.5, -18, ch, ha="center", va="bottom", fontsize=9.4, fontweight="bold", color="#000000", linespacing=1.05)
     fig.text((PAD_X + 0.5 * w_panel) / FW, y_cap / FH, "(a) Stage-Wise Range/Null-Space Progression (M = 256)",
-             ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#000000")
+             ha="center", va="bottom", fontsize=10.2, fontweight="bold", color="#000000")
 
     x_b = PAD_X + w_panel + w_mid_lbl
     ax_b = fig.add_axes(box_s3(x_b, y_bot, w_panel, h_panel))
@@ -1028,11 +1030,11 @@ def make_fig_s3_stage_and_failures() -> None:
     for sp in ax_b.spines.values():
         sp.set_visible(False)
     for ci, ch in enumerate(["Case 1:\nHigh-Key Hair", "Case 2:\nSteep Yaw", "Case 3:\nPhone Occl.", "Case 4:\nHalf-Shadow"]):
-        ax_b.text(ci * (sb + pb) + sb * 0.5, -18, ch, ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#000000", linespacing=1.06)
+        ax_b.text(ci * (sb + pb) + sb * 0.5, -18, ch, ha="center", va="bottom", fontsize=9.4, fontweight="bold", color="#000000", linespacing=1.05)
     for ri, rl in enumerate(["Ground\nTruth", "Stage 2 +\nTV-L1", "PhysFlow\n(M = 64)"]):
-        ax_b.text(-22, row_y_b[ri] + sb * 0.5, rl, ha="right", va="center", fontsize=7.5, fontweight="bold", color="#000000", linespacing=1.06)
+        ax_b.text(-22, row_y_b[ri] + sb * 0.5, rl, ha="right", va="center", fontsize=8.8, fontweight="bold", color="#000000", linespacing=1.05)
     fig.text((x_b + 0.5 * w_panel) / FW, y_cap / FH, "(b) Extreme-Compression Hard-Case Boundary Analysis (M = 64)",
-             ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#000000")
+             ha="center", va="bottom", fontsize=10.2, fontweight="bold", color="#000000")
 
     fig.savefig(FIG_DIR / "fig_supp_failures.pdf", bbox_inches="tight", pad_inches=0.015)
     plt.close(fig)
@@ -1102,11 +1104,11 @@ def make_fig5_real_dmd_and_unaligned(v10: dict, pick_u: list[int] | None = None)
     ar_a = mos_dmd.shape[1] / mos_dmd.shape[0]
     ar_c = mos_u.shape[1] / mos_u.shape[0]
 
-    fig_w, fig_h = 11.40, 6.72
-    y_bot_cap = 0.16
-    y_bot_0 = 0.28
-    y_top_1 = 6.38
-    mid_band = 0.64  # (c) column headers + breathing gap + (a)/(b) subcaptions
+    fig_w, fig_h = 11.40, 7.04
+    y_bot_cap = 0.18
+    y_bot_0 = 0.34
+    y_top_1 = 6.62
+    mid_band = 0.78  # (c) column headers + breathing gap + (a)/(b) subcaptions
     h_avail = (y_top_1 - y_bot_0) - mid_band
     # Split h_avail so W_a == H_a * ar_a == H_c * ar_c == W_c identically!
     h_a = h_avail * (ar_c / (ar_a + ar_c))
@@ -1115,14 +1117,14 @@ def make_fig5_real_dmd_and_unaligned(v10: dict, pick_u: list[int] | None = None)
 
     y_bot_1 = y_bot_0 + h_c
     y_top_0 = y_top_1 - h_a
-    y_top_cap = y_top_0 - 0.11
+    y_top_cap = y_top_0 - 0.12
 
-    x_left_0 = 0.84
+    x_left_0 = 1.00
     x_left_1 = x_left_0 + w_left
-    x_right_0 = x_left_1 + 0.66
+    x_right_0 = x_left_1 + 0.76
     x_right_1 = fig_w - 0.02
     w_right = x_right_1 - x_right_0
-    xtick_pad = 0.36  # aligns 2-line bar-chart x-tick bottoms flush with image bottoms
+    xtick_pad = 0.44  # aligns 2-line bar-chart x-tick bottoms flush with image bottoms
 
     def rect_in(x0: float, y0: float, w: float, h: float) -> list[float]:
         return [x0 / fig_w, y0 / fig_h, w / fig_w, h / fig_h]
@@ -1135,10 +1137,10 @@ def make_fig5_real_dmd_and_unaligned(v10: dict, pick_u: list[int] | None = None)
     for sp in ax_a1.spines.values():
         sp.set_visible(False)
     for ci, ch in enumerate(dmd_headers):
-        ax_a1.text(ci * (s1 + p1) + s1 * 0.5, -14, ch, ha="center", va="bottom", fontsize=6.4, fontweight="bold", color="#000000", linespacing=1.06)
+        ax_a1.text(ci * (s1 + p1) + s1 * 0.5, -14, ch, ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#000000", linespacing=1.05)
     for ri, (_, rlbl) in enumerate(dmd_rows_meta):
-        ax_a1.text(-16, y_dmd[ri] + s1 * 0.5, rlbl, ha="right", va="center", fontsize=7.0, fontweight="bold", color="#000000", linespacing=1.05)
-    ax_a1.text(-16, y_dmd[0] + s1 + 4 + int(round(s1 * 0.38)) * 0.5, "Zoom", ha="right", va="center", fontsize=6.8, fontweight="bold", color="#000000")
+        ax_a1.text(-16, y_dmd[ri] + s1 * 0.5, rlbl, ha="right", va="center", fontsize=8.4, fontweight="bold", color="#000000", linespacing=1.04)
+    ax_a1.text(-16, y_dmd[0] + s1 + 4 + int(round(s1 * 0.38)) * 0.5, "Zoom", ha="right", va="center", fontsize=8.2, fontweight="bold", color="#000000")
 
     ax_a2 = fig.add_axes(rect_in(x_right_0, y_top_0 + xtick_pad, w_right, h_a - xtick_pad))
     regimes = ["Diff.\n6.25%", "Diff.\n12.5%", "Diff.\n25.0%", "Unip. {0,1}\n12.5%"]
@@ -1162,12 +1164,12 @@ def make_fig5_real_dmd_and_unaligned(v10: dict, pick_u: list[int] | None = None)
         ax_a2.bar(offs, vals, width=w_bar * 0.90, color=col, edgecolor="none", linewidth=0, label=mlbl, zorder=3)
         if mkey == "physflow_zs":
             for xi, vv in zip(offs, vals):
-                ax_a2.text(xi, vv + 0.25, f"{vv:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#000000")
-    ax_a2.set_xticks(x_r); ax_a2.set_xticklabels(regimes, fontsize=7.8)
-    ax_a2.set_ylabel("Real Benchtop PSNR (dB) ↑", fontsize=8.3)
-    ax_a2.set_ylim(10.0, 23.6)
+                ax_a2.text(xi, vv + 0.25, f"{vv:.2f}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#000000")
+    ax_a2.set_xticks(x_r); ax_a2.set_xticklabels(regimes, fontsize=9.2, fontweight="bold")
+    ax_a2.set_ylabel("Real Benchtop PSNR (dB) ↑", fontsize=10.0, fontweight="bold")
+    ax_a2.set_ylim(10.0, 24.4)
     ax_a2.grid(axis="y", zorder=0)
-    ax_a2.legend(loc="upper left", ncol=2, frameon=False, fontsize=6.9, columnspacing=0.8, handletextpad=0.45)
+    ax_a2.legend(loc="upper left", ncol=2, frameon=False, prop={"size": 8.4, "weight": "bold"}, columnspacing=0.70, handletextpad=0.38)
 
     ax_b1 = fig.add_axes(rect_in(x_left_0, y_bot_0, w_left, h_c))
     ax_b1.imshow(mos_u, aspect="equal")
@@ -1176,11 +1178,11 @@ def make_fig5_real_dmd_and_unaligned(v10: dict, pick_u: list[int] | None = None)
         sp.set_visible(False)
     u_headers = ["Unaligned\nGT (Real)", "LSI\n(CVPR'25)", "PhysFlow\n(w/o Loc)", "PhysFlow +\nMD-FaceLoc", "Oracle Pose\n(Ceiling)"]
     for ci, ch in enumerate(u_headers):
-        ax_b1.text(ci * (s2 + p2) + s2 * 0.5, -18, ch, ha="center", va="bottom", fontsize=6.7, fontweight="bold", color="#000000", linespacing=1.05)
+        ax_b1.text(ci * (s2 + p2) + s2 * 0.5, -18, ch, ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#000000", linespacing=1.04)
     u_row_labels = ["LaPa #1\n(Real FOV)", "LaPa #2\n(Real FOV)", "LaPa #3\n(Real FOV)"]
     for ri, rlbl in enumerate(u_row_labels):
-        ax_b1.text(-18, y_u[ri] + s2 * 0.5, rlbl, ha="right", va="center", fontsize=7.0, fontweight="bold", color="#000000", linespacing=1.05)
-    ax_b1.text(-18, y_u[0] + s2 + 5 + int(round(s2 * 0.38)) * 0.5, "Zoom", ha="right", va="center", fontsize=6.8, fontweight="bold", color="#000000")
+        ax_b1.text(-18, y_u[ri] + s2 * 0.5, rlbl, ha="right", va="center", fontsize=8.4, fontweight="bold", color="#000000", linespacing=1.04)
+    ax_b1.text(-18, y_u[0] + s2 + 5 + int(round(s2 * 0.38)) * 0.5, "Zoom", ha="right", va="center", fontsize=8.2, fontweight="bold", color="#000000")
 
     ax_b2 = fig.add_axes(rect_in(x_right_0, y_bot_0 + xtick_pad, w_right, h_c - xtick_pad))
     u_methods = [
@@ -1195,28 +1197,28 @@ def make_fig5_real_dmd_and_unaligned(v10: dict, pick_u: list[int] | None = None)
     w2 = 0.34
     ax_b2.bar(xu - w2 * 0.54, buf_vals, width=w2, color=PALETTE["physflow"], edgecolor="none", linewidth=0, label="Buffalo_L (auto-det) ↑", zorder=3)
     ax_b2.bar(xu + w2 * 0.54, ada_vals, width=w2, color=PALETTE["phys_base"], edgecolor="none", linewidth=0, label="AdaFace (GT-crop) ↑", zorder=3)
-    y_max_u = max(max(buf_vals), max(ada_vals), 0.14) * 1.28
+    y_max_u = max(max(buf_vals), max(ada_vals), 0.14) * 1.32
     for xi, bv, av in zip(xu, buf_vals, ada_vals):
-        ax_b2.text(xi - w2 * 0.58, max(bv, 0.0) + 0.004, f"{bv:.3f}", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color="#000000")
-        ax_b2.text(xi + w2 * 0.58, max(av, 0.0) + 0.004, f"{av:.3f}", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color="#000000")
+        ax_b2.text(xi - w2 * 0.58, max(bv, 0.0) + 0.004, f"{bv:.3f}", ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#000000")
+        ax_b2.text(xi + w2 * 0.58, max(av, 0.0) + 0.004, f"{av:.3f}", ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#000000")
     ax_b2.set_xticks(xu)
-    ax_b2.set_xticklabels([m[0] for m in u_methods], fontsize=7.8)
-    ax_b2.set_ylabel("Unaligned Identity Cosine ↑", fontsize=8.3)
+    ax_b2.set_xticklabels([m[0] for m in u_methods], fontsize=9.2, fontweight="bold")
+    ax_b2.set_ylabel("Unaligned Identity Cosine ↑", fontsize=10.0, fontweight="bold")
     ax_b2.set_ylim(0.0, y_max_u)
     ax_b2.grid(axis="y", zorder=0)
-    ax_b2.legend(loc="upper left", frameon=False, fontsize=7.5)
+    ax_b2.legend(loc="upper left", frameon=False, prop={"size": 8.8, "weight": "bold"})
 
     # Exact parallel horizontal subcaptions strictly inside [0.02, x_left_1] (zero left overhang!)
     x_mid_left = 0.5 * (0.04 + x_left_1) / fig_w
     x_mid_right = 0.5 * (x_right_0 + x_right_1) / fig_w
     fig.text(x_mid_left, y_top_cap / fig_h, "(a) Real Physical DMD (SR = 12.5%, Zero Retrain)",
-             ha="center", va="top", fontsize=8.3, fontweight="bold", color="#000000")
+             ha="center", va="top", fontsize=9.6, fontweight="bold", color="#000000")
     fig.text(x_mid_right, y_top_cap / fig_h, "(b) Real DMD PSNR (Diff. & Unipolar)",
-             ha="center", va="top", fontsize=8.3, fontweight="bold", color="#000000")
+             ha="center", va="top", fontsize=9.6, fontweight="bold", color="#000000")
     fig.text(x_mid_left, y_bot_cap / fig_h, "(c) Real Uncropped Unaligned FOV (LaPa, M = 256)",
-             ha="center", va="top", fontsize=8.3, fontweight="bold", color="#000000")
+             ha="center", va="top", fontsize=9.6, fontweight="bold", color="#000000")
     fig.text(x_mid_right, y_bot_cap / fig_h, "(d) Real Uncropped FOV Biometric Fidelity (M = 256, N = 45)",
-             ha="center", va="top", fontsize=8.3, fontweight="bold", color="#000000")
+             ha="center", va="top", fontsize=9.6, fontweight="bold", color="#000000")
 
     fig.savefig(FIG_DIR / "fig8_real_dmd_and_unaligned.pdf", bbox_inches="tight", pad_inches=0.015)
     plt.close(fig)
