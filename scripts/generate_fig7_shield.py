@@ -22,7 +22,8 @@ PREVIEW_PNG = ROOT / "outputs" / "fig7_preview.png"
 def main() -> None:
     d = json.loads((ROOT / "outputs" / "reviewer_shield_results.json").read_text(encoding="utf-8"))
     v3_s1 = json.loads((ROOT / "outputs" / "v3_surgery" / "step1_inference_upgrade.json").read_text(encoding="utf-8"))
-    v3_s6 = json.loads((ROOT / "outputs" / "v3_surgery" / "step6_final_full479_v3.json").read_text(encoding="utf-8"))
+    v6_s2 = json.loads((ROOT / "outputs" / "v6_final" / "step2_all_benchmarks.json").read_text(encoding="utf-8"))
+    v6_s3 = json.loads((ROOT / "outputs" / "v6_final" / "step3_full479_and_lsi.json").read_text(encoding="utf-8"))
     ma = d["module_a_blind_spectral_ablation"]
     mb = d["module_b_sensitivity_and_uncertainty"]
     md = d["module_d_hardware_masks"]
@@ -61,7 +62,7 @@ def main() -> None:
     C_MIDG = "#8D99A6"    # Mid Cool Gray (Pure Spectral GCV)
     C_LGRAY = "#BCC4CC"   # Light Cool Gray (TV-FISTA / Fixed small)
 
-    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.25), gridspec_kw={"width_ratios": [1.22, 1.0, 1.15], "wspace": 0.42})
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.25), gridspec_kw={"width_ratios": [1.22, 1.0, 1.15], "wspace": 0.36})
 
     # ------------------------------------------------------------------
     # (a) Blind Spectral Estimator Ablation (incl. Pure GCV & Calibrated alpha=8.0) + lambda_adapt Telemetry
@@ -81,7 +82,7 @@ def main() -> None:
     ax.bar(x - 1.5 * w, p_fix_s, width=w, color=C_LGRAY, edgecolor="#333333", linewidth=0.32, label=r"Fixed $\lambda=4{\times}10^{-4}$", zorder=3)
     ax.bar(x - 0.5 * w, p_gcv, width=w, color=C_MIDG, edgecolor="#333333", linewidth=0.32, label="Pure Spectral GCV", zorder=3)
     ax.bar(x + 0.5 * w, p_fix_l, width=w, color=C_TEAL, edgecolor="#333333", linewidth=0.32, label=r"Fixed $\lambda=0.05$", zorder=3)
-    ax.bar(x + 1.5 * w, p_blind, width=w, color=C_PHYS, edgecolor="#333333", linewidth=0.32, label="Calib. " + r"$\hat{\lambda}_{\mathrm{adapt}}$ (Ours)", zorder=3)
+    ax.bar(x + 1.5 * w, p_blind, width=w, color=C_PHYS, edgecolor="#333333", linewidth=0.32, label="Calib. " + r"$\lambda_{\mathrm{adapt}}$ (Ours)", zorder=3)
 
     ax.set_xticks(x)
     ax.set_xticklabels(xlabels)
@@ -91,10 +92,10 @@ def main() -> None:
     ax.spines["top"].set_visible(False)
 
     ax2 = ax.twinx()
-    ax2.plot(x, lams, color=C_TERRA, marker="D", markersize=3.8, linewidth=1.25, linestyle="-", markeredgecolor="#000000", markeredgewidth=0.3, label=r"Est. $\hat{\lambda}_{\mathrm{adapt}}$ (right, log)", zorder=5)
+    ax2.plot(x, lams, color=C_TERRA, marker="D", markersize=3.8, linewidth=1.25, linestyle="-", markeredgecolor="#000000", markeredgewidth=0.3, label=r"Est. $\lambda_{\mathrm{adapt}}$ (right, log)", zorder=5)
     ax2.set_yscale("log")
     ax2.set_ylim(1.5e-4, 1.2)
-    ax2.set_ylabel(r"Estimated $\hat{\lambda}_{\mathrm{adapt}}$ (log scale)", color="#000000")
+    ax2.set_ylabel(r"Estimated $\lambda_{\mathrm{adapt}}$ (log scale)", color="#000000")
     ax2.tick_params(axis="y", colors="#000000")
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_linewidth(0.65)
@@ -161,10 +162,10 @@ def main() -> None:
     wm = 0.162
 
     tv_p = [me["rates"]["256"]["tv_fista"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["tv_fista"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["tv_fista"]["256"]["psnr_mean"]]
-    zs_p = [me["rates"]["256"]["zs_flower"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["zs_flower"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["zs_flower"]["256"]["psnr_mean"]]
-    pn_p = [me["rates"]["256"]["pnp_flow"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["pnp_flow"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["pnp_flow"]["256"]["psnr_mean"]]
-    wn_p = [me["rates"]["256"]["wiener_lmmse"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["wiener_lmmse"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["wiener_lmmse"]["256"]["psnr_mean"]]
-    pf_p = [v3_s6["full479"]["256"]["physflow_v3_16step"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["physflow_zero_gen_retrain"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["physflow_zero_gen_retrain"]["256"]["psnr_mean"]]
+    zs_p = [v6_s3["full479"]["256"]["zs_flower_clean"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["zs_flower"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["zs_flower"]["256"]["psnr_mean"]]
+    pn_p = [v6_s3["full479"]["256"]["pnp_flow_clean"]["psnr_mean"], md["hadamard_dmd_01"]["methods"]["pnp_flow"]["256"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["pnp_flow"]["256"]["psnr_mean"]]
+    wn_p = [me["rates"]["256"]["wiener_lmmse"]["psnr_mean"], v6_s2["hadamard_multirate_hq45"]["256"]["wiener_hadamard"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["wiener_lmmse"]["256"]["psnr_mean"]]
+    pf_p = [v6_s3["full479"]["256"]["physflow_v6_fast"]["psnr_mean"], v6_s2["hadamard_multirate_hq45"]["256"]["physflow_hadamard"]["psnr_mean"], md["bernoulli_dmd_01"]["methods"]["physflow_zero_gen_retrain"]["256"]["psnr_mean"]]
 
     ax.bar(xm - 2 * wm, tv_p, width=wm, color=C_LGRAY, edgecolor="#333333", linewidth=0.32, label="TV-FISTA", zorder=3)
     ax.bar(xm - 1 * wm, zs_p, width=wm, color=C_TEAL, edgecolor="#333333", linewidth=0.32, label="ZS-FLOWER", zorder=3)
@@ -185,10 +186,10 @@ def main() -> None:
     ax.legend(loc="upper center", bbox_to_anchor=(0.48, 1.25), ncol=3, frameon=False, columnspacing=0.65, handlelength=1.15)
     ax.text(0.5, -0.34, "(c) Hardware-Agnostic DMD Masks (M = 256)", transform=ax.transAxes, ha="center", va="top", fontweight="bold", fontsize=8.4, color="#000000")
 
-    fig.subplots_adjust(top=0.80, bottom=0.22, left=0.055, right=0.985)
+    fig.subplots_adjust(top=0.80, bottom=0.22, left=0.045, right=0.996)
     OUT_FIG.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT_FIG, dpi=300, bbox_inches="tight", pad_inches=0.04)
-    fig.savefig(PREVIEW_PNG, dpi=220, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(OUT_FIG, dpi=300, bbox_inches="tight", pad_inches=0.015)
+    fig.savefig(PREVIEW_PNG, dpi=220, bbox_inches="tight", pad_inches=0.015)
     plt.close(fig)
     print("Saved:", OUT_FIG)
 
